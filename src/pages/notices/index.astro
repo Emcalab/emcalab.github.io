@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDateKo, getAllAppsSorted, getUnifiedFeed } from '../../lib/content';
+
+const [apps, feed] = await Promise.all([getAllAppsSorted(), getUnifiedFeed()]);
+const filterTargets = [
+  { key: 'all', label: '전체' },
+  { key: 'emcalab', label: 'EmcaLab' },
+  ...apps.map((a) => ({ key: a.data.slug, label: a.data.name })),
+];
+---
+
+<BaseLayout
+  title="공지 · 릴리즈 노트 — EmcaLab"
+  description="EmcaLab의 앱 · 소프트웨어 릴리즈 노트와 통합 배포 공지 목록입니다."
+  currentNav="notices"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 style="margin: 0; font-size: 1.85rem; letter-spacing: -0.03em;">공지 · 릴리즈 노트</h1>
+          <p class="section-subtitle">
+            앱별 버전 릴리즈 노트와 EmcaLab 공지를 시간순으로 모아봅니다.
+          </p>
+        </div>
+        <a href="/rss.xml" class="text-link">RSS</a>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="앱별 필터">
+        {filterTargets.map((tab, idx) => (
+          <button
+            type="button"
+            class:list={['filter-btn', { 'is-active': idx === 0 }]}
+            data-filter={tab.key}
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="changelog-list" id="unified-feed">
+        {feed.map((item) => (
+          <a href={item.href} class="changelog-row" data-app={item.app}>
+            <time class="changelog-date" datetime={item.date.toISOString()}>
+              {formatDateKo(item.date)}
+            </time>
+            <div class="changelog-tag">
+              {item.appLabel}
+              {item.version && <small>{item.version}</small>}
+            </div>
+            <div>
+              <h2 class="changelog-title">{item.title}</h2>
+              <p class="changelog-summary">{item.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const items = document.querySelectorAll<HTMLElement>('#unified-feed .changelog-row');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.filter ?? 'all';
+        buttons.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-selected', String(active));
+        });
+        items.forEach((el) => {
+          const match = target === 'all' || el.dataset.app === target;
+          el.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</BaseLayout>

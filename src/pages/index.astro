@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  formatDateKo,
+  getAllAppsSorted,
+  getLatestReleaseForApp,
+  getReleaseVersionSlug,
+  getUnifiedFeed,
+} from '../lib/content';
+
+const apps = await getAllAppsSorted();
+const appsWithLatest = await Promise.all(
+  apps.map(async (app) => ({
+    app,
+    latestRelease: await getLatestReleaseForApp(app.data.slug),
+  }))
+);
+
+const feed = (await getUnifiedFeed()).slice(0, 6);
+---
+
+<BaseLayout
+  title="EmcaLab — 앱 · 소프트웨어"
+  description="EmcaLab이 만드는 모바일 앱(PeakShot)과 macOS 소프트웨어(Dasfolio)의 공식 소개 페이지, 최신 버전 안내 및 릴리즈 노트입니다."
+  currentNav="home"
+>
+  <section class="hero">
+    <div class="container">
+      <h1>사진과 일상의 도구를 만듭니다.</h1>
+      <p class="hero-lead">
+        EmcaLab은 출사·사진 아카이브·일상 유틸리티 앱과 소프트웨어를 개발합니다.
+        각 제품의 최신 버전 소개와 릴리즈 노트, 지원 문서를 이곳에서 관리합니다.
+      </p>
+      <div class="action-row">
+        <a href="/apps/" class="btn btn-primary">앱 · 소프트웨어 보기</a>
+        <a href="/notices/" class="btn btn-secondary">릴리즈 노트 · 공지</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>앱 · 소프트웨어</h2>
+          <p class="section-subtitle">제품별 독립 소개 페이지에서 최신 기능과 릴리즈 기록을 확인하세요.</p>
+        </div>
+        <a href="/apps/" class="text-link">전체 보기</a>
+      </div>
+
+      <div class="app-grid">
+        {appsWithLatest.map(({ app, latestRelease }) => (
+          <article class="app-item">
+            <div class="app-item-head">
+              <img
+                src={app.data.icon}
+                alt={`${app.data.name} 아이콘`}
+                class="app-icon"
+                width="52"
+                height="52"
+              />
+              <div>
+                <div class="app-name-row">
+                  <h3><a href={`/apps/${app.data.slug}/`}>{app.data.name}</a></h3>
+                  {latestRelease && <span class="app-version">{latestRelease.data.version}</span>}
+                </div>
+                <p class="app-tagline">{app.data.tagline}</p>
+              </div>
+            </div>
+
+            <p class="app-summary">{app.data.summary}</p>
+
+            <div class="meta-line">
+              <span>{app.data.platforms.join(' · ')}</span>
+              <span class="meta-dot">{app.data.statusLabel}</span>
+            </div>
+
+            {latestRelease && (
+              <a
+                href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(latestRelease)}/`}
+                class="release-strip"
+              >
+                <div class="release-strip-head">
+                  <strong>최신 릴리즈 {latestRelease.data.version}</strong>
+                  <span class="mono">{formatDateKo(latestRelease.data.date)}</span>
+                </div>
+                <span>{latestRelease.data.title}</span>
+              </a>
+            )}
+
+            <div class="app-item-footer">
+              <div class="inline-links">
+                <a href={`/apps/${app.data.slug}/releases/`}>릴리즈 노트</a>
+                <a href={app.data.privacyPath}>개인정보처리방침</a>
+                <a href={app.data.supportPath}>지원</a>
+              </div>
+              <a href={`/apps/${app.data.slug}/`} class="text-link">소개 페이지 →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>최근 공지 · 릴리즈 노트</h2>
+          <p class="section-subtitle">버전별 업데이트 기록과 스튜디오 공지입니다.</p>
+        </div>
+        <a href="/notices/" class="text-link">전체 보기</a>
+      </div>
+
+      <div class="changelog-list">
+        {feed.map((item) => (
+          <a href={item.href} class="changelog-row">
+            <time class="changelog-date" datetime={item.date.toISOString()}>
+              {formatDateKo(item.date)}
+            </time>
+            <div class="changelog-tag">
+              {item.appLabel}
+              {item.version && <small>{item.version}</small>}
+            </div>
+            <div>
+              <h3 class="changelog-title">{item.title}</h3>
+              <p class="changelog-summary">{item.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

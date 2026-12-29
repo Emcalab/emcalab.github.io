@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import {
+  formatDateKo,
+  getAllAppsSorted,
+  getReleasesForApp,
+  getReleaseVersionSlug,
+} from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const apps = await getAllAppsSorted();
+  return apps.map((app) => ({
+    params: { slug: app.data.slug },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+const releases = await getReleasesForApp(app.data.slug);
+---
+
+<BaseLayout
+  title={`${app.data.name} 릴리즈 노트 — EmcaLab`}
+  description={`${app.data.name}의 최신 버전 및 전체 버전별 업데이트 기록입니다.`}
+  image={app.data.heroImage}
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href={`/apps/${app.data.slug}/`}>{app.data.name}</a>
+        <span>/</span>
+        <span>릴리즈 노트</span>
+      </nav>
+
+      <div class="section-header">
+        <div>
+          <h1 style="margin: 0; font-size: 1.85rem; letter-spacing: -0.03em;">{app.data.name} 릴리즈 노트</h1>
+          <p class="section-subtitle">버전별 주요 변경사항과 배포 이력입니다.</p>
+        </div>
+        <a href={`/apps/${app.data.slug}/`} class="text-link">← {app.data.name} 소개로</a>
+      </div>
+
+      <div>
+        {releases.map((rel, idx) => (
+          <article class="release-entry">
+            <div class="latest-box-head">
+              <div class="meta-line">
+                <strong class="mono" style="color: var(--text); font-size: 0.92rem;">{rel.data.version}</strong>
+                {rel.data.build && <span class="meta-dot mono">{rel.data.build}</span>}
+                {idx === 0 && <span class="meta-dot" style="color: var(--text); font-weight: 600;">최신</span>}
+                <span class="meta-dot">{rel.data.channelLabel}</span>
+                <span class="meta-dot mono">{formatDateKo(rel.data.date)}</span>
+              </div>
+              <a
+                href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(rel)}/`}
+                class="text-link"
+              >
+                상세 보기 →
+              </a>
+            </div>
+            <h2 style="margin: 8px 0 6px; font-size: 1.15rem;">
+              <a href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(rel)}/`}>
+                {rel.data.title}
+              </a>
+            </h2>
+            <p style="margin: 0; color: var(--text-secondary); font-size: 0.93rem;">{rel.data.summary}</p>
+            <ul class="latest-list">
+              {rel.data.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

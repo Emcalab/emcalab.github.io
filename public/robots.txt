@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://emcalab.github.io/sitemap-index.xml

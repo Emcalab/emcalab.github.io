@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Dasfolio 고객 지원 · FAQ — EmcaLab"
+  description="Dasfolio Apple Silicon macOS 앱 및 모바일 컴패니언 설치 요구사항, 자주 묻는 질문, GitHub 지원 안내입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/dasfolio/">Dasfolio</a>
+        <span>/</span>
+        <span>고객 지원</span>
+      </nav>
+
+      <article class="prose">
+        <h1>Dasfolio 고객 지원 · FAQ</h1>
+        <p>Dasfolio는 외장 DAS 스토리지의 RAW·사진·동영상을 클라우드 전송 없이 100% 로컬에서 관리하는 Apple Silicon macOS 오픈소스 아카이브 매니저입니다.</p>
+
+        <h2>시스템 요구사항</h2>
+        <ul>
+          <li><strong>macOS</strong>: macOS 13.0 (Ventura) 이상 · Apple Silicon (<code>arm64</code> — M1/M2/M3/M4/M5) 전용</li>
+          <li><strong>메모리</strong>: 기본 인덱싱 8 GB 이상 · 로컬 AI 3종(얼굴·장면·위치) 사용 시 16 GB 이상 권장</li>
+          <li><strong>라이선스</strong>: MIT License (무료 오픈소스)</li>
+        </ul>
+
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <ul>
+          <li><strong>Q. 외장 DAS를 분리하면 사진을 못 보나요?</strong><br />아니요. 가벼운 SQLite DB와 썸네일이 Mac 로컬에 저장되므로 DAS가 분리된 상태에서도 전체 아카이브 검색·탐색이 가능합니다.</li>
+          <li><strong>Q. 원본 사진 파일이 수정되거나 손상되지 않나요?</strong><br />Dasfolio는 원본을 기본 읽기 전용으로 다루며 모든 태그·선별·앨범 정보는 로컬 DB에 기록됩니다.</li>
+          <li><strong>Q. AI 모델 실행 시 사진이 외부 서버로 올라가나요?</strong><br />전혀 올라가지 않습니다. InsightFace(CoreML), SigLIP 2(MPS), GeoCLIP 모두 100% Mac 기기 내부에서 오프라인으로 실행됩니다.</li>
+          <li><strong>Q. 모바일 앱은 어떻게 Mac과 연결하나요?</strong><br />Mac Dasfolio 앱에 표시되는 일회용 QR 코드를 스캔하여 Tailscale E2E 암호화로 안전하게 직결합니다.</li>
+        </ul>
+
+        <h2>문의 및 버그 제보</h2>
+        <ul>
+          <li><strong>GitHub Issues</strong>: <a href="https://github.com/Emcalab/Dasfolio/issues" target="_blank" rel="noopener">github.com/Emcalab/Dasfolio/issues</a></li>
+          <li><strong>개인정보처리방침</strong>: <a href="/apps/dasfolio/privacy/">Dasfolio 개인정보처리방침</a></li>
+          <li><strong>릴리즈 노트</strong>: <a href="/apps/dasfolio/releases/">Dasfolio 버전별 업데이트 내역</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

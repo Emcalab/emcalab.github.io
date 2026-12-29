@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDateKo } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const notices = await getCollection('notices');
+  return notices.map((notice) => ({
+    params: { slug: notice.id },
+    props: { notice },
+  }));
+}
+
+const { notice } = Astro.props;
+const { Content } = await render(notice);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: notice.data.title,
+  description: notice.data.summary,
+  datePublished: notice.data.date.toISOString(),
+  author: {
+    '@type': 'Organization',
+    name: 'EmcaLab',
+  },
+};
+---
+
+<BaseLayout
+  title={`${notice.data.title} — EmcaLab`}
+  description={notice.data.summary}
+  type="article"
+  jsonLd={articleJsonLd}
+  currentNav="notices"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/notices/">공지 · 릴리즈</a>
+        <span>/</span>
+        <span>{notice.data.appLabel}</span>
+      </nav>
+
+      <article class="prose">
+        <div class="meta-line" style="margin-bottom: 10px;">
+          <strong style="color: var(--text);">{notice.data.appLabel}</strong>
+          <span class="meta-dot mono">{formatDateKo(notice.data.date)}</span>
+        </div>
+        <h1>{notice.data.title}</h1>
+        <p style="font-size: 1rem;">{notice.data.summary}</p>
+        <hr />
+        <Content />
+        <hr />
+        <div class="inline-links">
+          <a href="/notices/" class="text-link">← 공지 · 릴리즈 목록</a>
+          <a href="/apps/" class="text-link">앱 · 소프트웨어 보기</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,93 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import { formatDateKo, getAllAppsSorted, getReleaseVersionSlug } from '../../../../lib/content';
+
+export async function getStaticPaths() {
+  const [apps, releases] = await Promise.all([
+    getAllAppsSorted(),
+    getCollection('releases'),
+  ]);
+  const appBySlug = new Map(apps.map((a) => [a.data.slug, a]));
+
+  return releases.map((release) => ({
+    params: {
+      slug: release.data.app,
+      version: getReleaseVersionSlug(release),
+    },
+    props: {
+      release,
+      app: appBySlug.get(release.data.app),
+    },
+  }));
+}
+
+const { release, app } = Astro.props;
+const { Content } = await render(release);
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: release.data.title,
+  description: release.data.summary,
+  datePublished: release.data.date.toISOString(),
+  author: {
+    '@type': 'Organization',
+    name: 'EmcaLab',
+  },
+};
+---
+
+<BaseLayout
+  title={`${release.data.title} — EmcaLab`}
+  description={release.data.summary}
+  image={app?.data.heroImage ?? '/brand/emcalab-og.jpg'}
+  type="article"
+  jsonLd={articleJsonLd}
+  currentNav="notices"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href={`/apps/${release.data.app}/`}>{release.data.appName}</a>
+        <span>/</span>
+        <a href={`/apps/${release.data.app}/releases/`}>릴리즈 노트</a>
+        <span>/</span>
+        <span class="mono">{release.data.version}</span>
+      </nav>
+
+      <article class="prose">
+        <div class="meta-line" style="margin-bottom: 10px;">
+          <strong style="color: var(--text);">{release.data.appName}</strong>
+          <span class="meta-dot mono">{release.data.version}</span>
+          {release.data.build && <span class="meta-dot mono">{release.data.build}</span>}
+          <span class="meta-dot">{release.data.channelLabel}</span>
+          <span class="meta-dot mono">{formatDateKo(release.data.date)}</span>
+        </div>
+
+        <h1>{release.data.title}</h1>
+        <p style="font-size: 1rem;">{release.data.summary}</p>
+
+        <div class="latest-box" style="margin: 24px 0;">
+          <strong style="font-size: 0.9rem;">핵심 변경사항</strong>
+          <ul class="latest-list">
+            {release.data.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+
+        <Content />
+
+        <hr />
+        <div class="inline-links">
+          <a href={`/apps/${release.data.app}/`} class="text-link">{release.data.appName} 소개 페이지</a>
+          <a href={`/apps/${release.data.app}/releases/`} class="text-link">전체 릴리즈 노트</a>
+          <a href="/notices/" class="text-link">공지 목록</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatDateKo,
+  getAllAppsSorted,
+  getLatestReleaseForApp,
+  getReleaseVersionSlug,
+} from '../../lib/content';
+
+const apps = await getAllAppsSorted();
+const appsWithLatest = await Promise.all(
+  apps.map(async (app) => ({
+    app,
+    latestRelease: await getLatestReleaseForApp(app.data.slug),
+  }))
+);
+---
+
+<BaseLayout
+  title="앱 · 소프트웨어 — EmcaLab"
+  description="EmcaLab의 모바일 앱(PeakShot)과 macOS 소프트웨어(Dasfolio) 디렉터리입니다."
+  currentNav="apps"
+>
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 style="margin: 0; font-size: 1.85rem; letter-spacing: -0.03em;">앱 · 소프트웨어</h1>
+          <p class="section-subtitle">
+            각 제품의 독립 소개 페이지에서 최신 버전, 주요 기능, 스크린샷 및 지원 문서를 확인할 수 있습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="app-grid">
+        {appsWithLatest.map(({ app, latestRelease }) => (
+          <article class="app-item">
+            <div class="app-item-head">
+              <img
+                src={app.data.icon}
+                alt={`${app.data.name} 아이콘`}
+                class="app-icon"
+                width="52"
+                height="52"
+              />
+              <div>
+                <div class="app-name-row">
+                  <h3><a href={`/apps/${app.data.slug}/`}>{app.data.name}</a></h3>
+                  {latestRelease && <span class="app-version">{latestRelease.data.version}</span>}
+                </div>
+                <p class="app-tagline">{app.data.tagline}</p>
+              </div>
+            </div>
+
+            <p class="app-summary">{app.data.summary}</p>
+
+            <div class="meta-line">
+              <span>{app.data.platforms.join(' · ')}</span>
+              <span class="meta-dot">{app.data.priceLabel}</span>
+              <span class="meta-dot">{app.data.statusLabel}</span>
+            </div>
+
+            {latestRelease && (
+              <a
+                href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(latestRelease)}/`}
+                class="release-strip"
+              >
+                <div class="release-strip-head">
+                  <strong>최신 릴리즈 {latestRelease.data.version}</strong>
+                  <span class="mono">{formatDateKo(latestRelease.data.date)}</span>
+                </div>
+                <span>{latestRelease.data.title}</span>
+              </a>
+            )}
+
+            <div class="app-item-footer">
+              <div class="inline-links">
+                <a href={`/apps/${app.data.slug}/releases/`}>릴리즈 노트</a>
+                <a href={app.data.privacyPath}>개인정보처리방침</a>
+                <a href={app.data.supportPath}>지원</a>
+              </div>
+              <a href={`/apps/${app.data.slug}/`} class="btn btn-primary btn-sm">소개 페이지</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

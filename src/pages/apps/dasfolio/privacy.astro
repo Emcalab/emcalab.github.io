@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Dasfolio 개인정보처리방침 (Privacy Policy) — EmcaLab"
+  description="Dasfolio macOS 및 모바일 셀프호스팅 사진 아카이브 앱의 로컬 우선 개인정보처리방침입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/dasfolio/">Dasfolio</a>
+        <span>/</span>
+        <span>개인정보처리방침</span>
+      </nav>
+
+      <article class="prose">
+        <h1>Dasfolio 개인정보처리방침</h1>
+        <p class="muted" style="font-size: 0.88rem;">최종 업데이트: 2026년 12월 26일 · 앱 이름: Dasfolio (<code>com.emcalab.dasfolio</code>) · 개발자: EmcaLab</p>
+
+        <h2>1. 핵심 원칙 (로컬 우선 · 개발자 서버 미수집)</h2>
+        <p><strong>Dasfolio</strong>는 사용자가 직접 운영하는 개인 Mac 및 외장 저장장치(DAS)와 연결하여 사진·RAW·동영상을 열람하고 백업하는 <strong>셀프호스팅(Self-Hosted) 클라이언트 앱</strong>입니다.</p>
+        <ul>
+          <li>개발자(EmcaLab)는 사용자의 사진, 동영상, 위치 정보, 인물 데이터, 계정 정보 등 어떠한 개인정보도 외부 서버로 수집·저장·전송·판매하지 않습니다.</li>
+          <li>모든 미디어 파일과 메타데이터는 사용자가 직접 지정한 본인(또는 승인된 가족)의 Mac Dasfolio 서버로만 암호화(HTTPS / Tailscale)되어 전송됩니다.</li>
+          <li>앱 내 제3자 광고 SDK, 행동 분석 트래커, 데이터 브로커 연동은 전혀 포함하지 않습니다.</li>
+        </ul>
+
+        <h2>2. 기기 권한 사용 목적</h2>
+        <ul>
+          <li><strong>사진 보관함 (Photos / Media Library)</strong>: 기기의 사진·동영상을 사용자가 지정한 개인 DAS 폴더로 자동 백업하고, 백업 완료 여부를 타임라인에 표시하거나 선택한 사진을 기기에 저장하기 위해 사용합니다.</li>
+          <li><strong>카메라 (Camera)</strong>: 사용자의 Mac Dasfolio 앱에 표시되는 일회용 페어링 QR 코드를 스캔하기 위해서만 사용합니다. 사진 촬영이나 녹음(마이크)은 하지 않습니다.</li>
+          <li><strong>Face ID / 생체인증 (Biometrics)</strong>: 앱 잠금 해제 및 기기 내 암호화 저장소(Keychain / Keystore)의 인증 토큰 보호를 위해 기기 내부에서만 사용합니다. 생체 정보는 외부로 전송되지 않습니다.</li>
+          <li><strong>로컬 네트워크 / 인터넷</strong>: 사용자가 지정한 개인 Mac Dasfolio 서버와의 암호화 통신 및 지도 타일(OpenFreeMap) 표시에 사용합니다.</li>
+        </ul>
+
+        <h2>3. 데모 모드 (Demo Mode)</h2>
+        <p>서버 없이 앱을 체험할 수 있는 데모 모드는 앱 내부에 내장된 샘플 데이터만 사용하며, 기기의 사진이나 개인정보에 접근하거나 네트워크로 데이터를 전송하지 않습니다.</p>
+
+        <h2>4. 데이터 보관 및 삭제</h2>
+        <ul>
+          <li>기기 내 인증 토큰 및 로컬 백업 기록(SQLite)은 앱 내 <strong>기기 연결 해제(로그아웃)</strong> 또는 앱 삭제 시 즉시 완전히 삭제됩니다.</li>
+          <li>Mac DAS에 백업된 원본 파일은 사용자가 직접 소유·관리하며, 언제든 Mac에서 직접 삭제할 수 있습니다.</li>
+        </ul>
+
+        <h2>5. 문의</h2>
+        <p>개인정보 보호 관련 문의는 <a href="https://github.com/Emcalab/Dasfolio/issues" target="_blank" rel="noopener">Dasfolio GitHub Issues</a> 또는 <a href="/apps/dasfolio/support/">Dasfolio 고객지원 페이지</a>를 이용해 주세요.</p>
+
+        <hr />
+
+        <h1>Privacy Policy (English)</h1>
+        <p class="muted" style="font-size: 0.88rem;">Last Updated: December 26, 2026 · App: Dasfolio (<code>com.emcalab.dasfolio</code>) · Developer: EmcaLab</p>
+        <ul>
+          <li><strong>Local-First · Zero Developer Data Collection</strong>: EmcaLab does not collect, store, transmit, share, or sell any personal data, photos, videos, location data, or biometric information.</li>
+          <li><strong>Encrypted Direct Connection</strong>: All media and metadata stay strictly between the user's device and the user's own Mac Dasfolio server over encrypted HTTPS / Tailscale.</li>
+          <li><strong>No Ads or Trackers</strong>: Dasfolio contains zero third-party ad SDKs, analytics trackers, or cross-app tracking (<code>NSPrivacyTracking: false</code>).</li>
+          <li><strong>Retention &amp; Deletion</strong>: Local credentials and backup caches are immediately removed upon disconnect/uninstall. Backed-up files remain solely on the user's own DAS storage.</li>
+          <li><strong>Contact</strong>: <a href="https://github.com/Emcalab/Dasfolio/issues" target="_blank" rel="noopener">GitHub Issues</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

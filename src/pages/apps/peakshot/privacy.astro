@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="PeakShot 개인정보처리방침 (Privacy Policy) — EmcaLab"
+  description="PeakShot 모바일 앱의 온디바이스 GPS 처리 원칙, Google AdMob 광고 데이터 처리, 보관 기간 및 동의 철회 안내입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/peakshot/">PeakShot</a>
+        <span>/</span>
+        <span>개인정보처리방침</span>
+      </nav>
+
+      <article class="prose">
+        <h1>PeakShot 개인정보처리방침</h1>
+        <p class="muted" style="font-size: 0.88rem;">시행일: 2026년 12월 26일 · 운영자: PeakShot (EmcaLab)</p>
+
+        <h2>1. 수집하는 개인정보 및 온디바이스 처리 원칙</h2>
+        <p>PeakShot은 회원가입이나 로그인을 요구하지 않으며, 이름·이메일·전화번호 등 개인 식별 정보를 자체 서버에 수집·저장하지 않습니다.</p>
+        <ul>
+          <li><strong>정밀 위치 정보(GPS)</strong>: 사용자의 현재 위치는 가까운 출사지 거리 계산, 태양·달·은하수 방위각 계산, 현장 나침반 진북 보정을 위해 <strong>단말기 내부(오프라인)에서만</strong> 처리되며, PeakShot 서버로 전송하거나 저장하지 않습니다.</li>
+          <li><strong>로컬 저장 데이터</strong>: 북마크한 출사지와 최근 동기화 캐시(공공 기상·출사지·축제 스냅샷)는 사용자 단말기 내부 SQLite 저장소에만 보관됩니다.</li>
+        </ul>
+
+        <h2>2. 제3자 광고 SDK (Google AdMob) 데이터 처리</h2>
+        <p>PeakShot은 무료 서비스 운영을 위해 Google LLC의 Google Mobile Ads SDK(AdMob)를 사용합니다. 광고 제공 및 부정 클릭 방지 과정에서 Google이 다음 항목을 수집·처리할 수 있습니다.</p>
+        <ul>
+          <li>기기 식별자(광고 ID / IDFA — iOS 앱 추적 투명성(ATT) 허용 시 추적에 사용)</li>
+          <li>대략적 위치(IP 기반), 광고 데이터, 제품 상호작용 데이터</li>
+          <li>충돌 데이터, 성능 데이터, 기타 진단 데이터(사용자 신원과 연결되지 않음)</li>
+          <li>Google의 데이터 보관 및 처리 기준은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> 및 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 정책</a>을 따릅니다.</li>
+        </ul>
+
+        <h2>3. 데이터 보관 기간, 삭제 방법 및 동의 철회</h2>
+        <ul>
+          <li><strong>자체 서버 보관 기간</strong>: PeakShot은 사용자 개인정보를 자체 서버에 저장하지 않으므로 별도 서버 보관 기간이 존재하지 않습니다.</li>
+          <li><strong>단말기 로컬 데이터 즉시 삭제</strong>: 앱 내 저장 목록 및 캐시 데이터는 사용자가 기기에서 PeakShot 앱을 삭제하면 즉시 완전히 제거됩니다.</li>
+          <li><strong>광고 추적 동의 철회 및 광고 설정</strong>: iOS <strong>설정 &gt; 개인정보 보호 및 보안 &gt; 추적</strong>에서 언제든 추적을 차단할 수 있으며, 차단 시 앱 복귀와 동시에 비맞춤형 광고로 전환됩니다. Google 맞춤형 광고 설정 및 데이터 삭제는 <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google 내 광고 센터</a>에서 직접 관리할 수 있습니다.</li>
+          <li><strong>부적절한 광고 신고</strong>: 앱 내 <strong>설정 &gt; 부적절한 광고 신고</strong> 또는 <a href="/apps/peakshot/support/#ad-report">PeakShot 고객지원 페이지</a>에서 신고 및 차단 절차를 안내합니다.</li>
+        </ul>
+
+        <h2>4. 외부 지도·공공 데이터 및 아웃링크</h2>
+        <ul>
+          <li>지도 탭에서 배경 벡터 지도를 표시할 때 OpenFreeMap 타일 서버로 현재 화면 영역의 타일 요청이 전송됩니다.</li>
+          <li>기상 예보·천리안 2A호 구름 영상·출사지·축제 정보는 공개 CDN에서 단방향으로 내려받으며, 요청 시 사용자 위치 좌표를 전송하지 않습니다.</li>
+          <li>길찾기(카카오맵·네이버지도·Apple 지도) 및 현장 후기(인스타그램·네이버·유튜브) 버튼 클릭 시 외부 앱 또는 웹으로 이동하며, 이후의 개인정보 처리는 해당 서비스의 정책을 따릅니다.</li>
+        </ul>
+
+        <h2>5. 아동의 개인정보 보호</h2>
+        <p>PeakShot은 만 14세 미만(해외 만 13세 미만) 아동을 대상으로 개인정보를 의도적으로 수집하지 않으며, 광고 콘텐츠 등급을 전체이용가(G)로 제한합니다.</p>
+
+        <h2>6. 문의처</h2>
+        <p>개인정보 보호 문의, 권리 행사 및 삭제 안내는 <a href="/apps/peakshot/support/#contact">PeakShot 고객지원 페이지</a>에서 확인하실 수 있습니다.</p>
+
+        <hr />
+
+        <h1>Privacy Policy (English)</h1>
+        <p class="muted" style="font-size: 0.88rem;">Effective Date: December 26, 2026 · Developer: PeakShot (EmcaLab)</p>
+        <ul>
+          <li><strong>No Developer Server Collection</strong>: PeakShot requires no account or login and stores zero personal data on developer servers.</li>
+          <li><strong>On-Device Location</strong>: Precise GPS coordinates are used strictly on-device for distance sorting, astronomical calculations, and true-north compass calibration, and are never sent to PeakShot servers.</li>
+          <li><strong>Third-Party Advertising (Google AdMob)</strong>: Google AdMob may collect Device ID (IDFA, used for tracking only when ATT is granted), Coarse Location, Advertising Data, Product Interaction, Crash Data, Performance Data, and Other Diagnostic Data.</li>
+          <li><strong>Retention, Deletion &amp; Withdrawal</strong>: Local bookmarks and caches are permanently deleted when you uninstall PeakShot. You can revoke ATT tracking anytime in iOS Settings &gt; Privacy &amp; Security &gt; Tracking (immediately switching to non-personalized ads) and manage Google ad data at <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google My Ad Center</a>.</li>
+          <li><strong>Contact &amp; Ad Reporting</strong>: See our <a href="/apps/peakshot/support/#contact">Support &amp; Ad Reporting Page</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  keywords?: string[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  currentNav?: 'home' | 'apps' | 'notices';
+}
+
+const {
+  title,
+  description,
+  image = '/brand/emcalab-og.jpg',
+  type = 'website',
+  keywords = ['EmcaLab', 'PeakShot', 'Dasfolio', 'Velo', 'AgentBaro', '사진 앱', 'macOS 소프트웨어'],
+  jsonLd,
+  currentNav,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://emcalab.github.io');
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
+const ogImageUrl = new URL(image, siteUrl).toString();
+
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const naverVerification = import.meta.env.PUBLIC_NAVER_SITE_VERIFICATION;
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'EmcaLab',
+  url: siteUrl.toString(),
+  logo: new URL('/brand/emcalab-icon.png', siteUrl).toString(),
+  sameAs: ['https://github.com/Emcalab'],
+};
+
+const structuredDataList = jsonLd
+  ? Array.isArray(jsonLd)
+    ? [orgJsonLd, ...jsonLd]
+    : [orgJsonLd, jsonLd]
+  : [orgJsonLd];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="alternate" type="application/rss+xml" title="EmcaLab 배포 공지 & 릴리즈 노트 RSS" href="/rss.xml" />
+
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {naverVerification && <meta name="naver-site-verification" content={naverVerification} />}
+
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="EmcaLab" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {structuredDataList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="brand-link" aria-label="EmcaLab 홈">
+          <img src="/brand/emcalab-icon.png" alt="EmcaLab" class="brand-avatar" width="28" height="28" />
+          <span class="brand-wordmark">Emca<span>Lab</span></span>
+        </a>
+        <nav class="site-nav" aria-label="주 메뉴">
+          <a href="/apps/" class:list={['nav-link', { active: currentNav === 'apps' }]}>앱</a>
+          <a href="/notices/" class:list={['nav-link', { active: currentNav === 'notices' }]}>공지 · 릴리즈</a>
+          <a href="https://github.com/Emcalab" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {new Date().getFullYear()} EmcaLab</span>
+        <div class="footer-nav">
+          <a href="/apps/">앱</a>
+          <a href="/notices/">공지 · 릴리즈</a>
+          <a href="/apps/peakshot/privacy/">PeakShot 개인정보처리방침</a>
+          <a href="/apps/dasfolio/privacy/">Dasfolio 개인정보처리방침</a>
+          <a href="/rss.xml">RSS</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

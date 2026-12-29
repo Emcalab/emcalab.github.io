@@ -1,0 +1,255 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  formatDateKo,
+  getAllAppsSorted,
+  getReleasesForApp,
+  getReleaseVersionSlug,
+} from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const apps = await getAllAppsSorted();
+  return apps.map((app) => ({
+    params: { slug: app.data.slug },
+    props: { app },
+  }));
+}
+
+const { app } = Astro.props;
+const { Content } = await render(app);
+const releases = await getReleasesForApp(app.data.slug);
+const latestRelease = releases[0];
+
+const portraitShots = app.data.screenshots.filter((s) => s.orientation === 'portrait');
+const landscapeShots = app.data.screenshots.filter((s) => s.orientation === 'landscape');
+
+const softwareJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: app.data.name,
+  applicationCategory: app.data.applicationCategory,
+  operatingSystem: app.data.platforms.join(', '),
+  softwareVersion: latestRelease?.data.version ?? '1.0.0',
+  description: app.data.summary,
+  url: `https://emcalab.github.io/apps/${app.data.slug}/`,
+  image: `https://emcalab.github.io${app.data.icon}`,
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'KRW',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'EmcaLab',
+    url: 'https://emcalab.github.io/',
+  },
+};
+---
+
+<BaseLayout
+  title={`${app.data.name} — ${app.data.tagline} | EmcaLab`}
+  description={app.data.summary}
+  image={app.data.heroImage}
+  keywords={app.data.keywords}
+  jsonLd={softwareJsonLd}
+  currentNav="apps"
+>
+  <div class="container" style="padding-top: 32px;">
+    <nav class="breadcrumb" aria-label="경로">
+      <a href="/">EmcaLab</a>
+      <span>/</span>
+      <a href="/apps/">앱</a>
+      <span>/</span>
+      <span>{app.data.name}</span>
+    </nav>
+
+    <header class="app-header">
+      <div class="app-header-top">
+        <div class="app-identity">
+          <img
+            src={app.data.icon}
+            alt={`${app.data.name} 앱 아이콘`}
+            class="app-icon app-icon-lg"
+            width="72"
+            height="72"
+          />
+          <div>
+            <div class="app-name-row">
+              <h1>{app.data.name}</h1>
+              {latestRelease && <span class="app-version">{latestRelease.data.version}</span>}
+            </div>
+            <p class="app-tagline" style="font-size: 0.96rem; color: var(--text-secondary);">
+              {app.data.tagline}
+            </p>
+            <div class="meta-line" style="margin-top: 6px;">
+              <span>{app.data.platforms.join(' · ')}</span>
+              <span class="meta-dot">{app.data.priceLabel}</span>
+              <span class="meta-dot">{app.data.statusLabel}</span>
+              <span class="meta-dot">업데이트 {formatDateKo(app.data.updatedAt)}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          {app.data.links.download && (
+            <a href={app.data.links.download} download class="btn btn-primary">
+              {app.data.links.downloadLabel ?? '다운로드'}
+            </a>
+          )}
+          {app.data.links.appStore && (
+            <a href={app.data.links.appStore} target="_blank" rel="noopener" class="btn btn-primary">
+              App Store
+            </a>
+          )}
+          {app.data.links.googlePlay && (
+            <a href={app.data.links.googlePlay} target="_blank" rel="noopener" class="btn btn-primary">
+              Google Play
+            </a>
+          )}
+          {app.data.links.github && (
+            <a href={app.data.links.github} target="_blank" rel="noopener" class="btn btn-secondary">
+              GitHub
+            </a>
+          )}
+          {app.data.links.checksum && (
+            <a href={app.data.links.checksum} target="_blank" rel="noopener" class="btn btn-secondary">
+              SHA-256
+            </a>
+          )}
+          <a href={`/apps/${app.data.slug}/releases/`} class="btn btn-secondary">
+            릴리즈 노트
+          </a>
+        </div>
+      </div>
+
+      <p style="margin: 20px 0 0; color: var(--text-secondary); max-width: 68ch;">
+        {app.data.summary}
+      </p>
+
+      <nav class="app-subnav" aria-label={`${app.data.name} 메뉴`}>
+        <a href="#latest" class="active">최신 버전</a>
+        <a href="#features">주요 기능</a>
+        <a href="#screenshots">스크린샷</a>
+        <a href={`/apps/${app.data.slug}/releases/`}>릴리즈 노트 ({releases.length})</a>
+        <a href={app.data.privacyPath}>개인정보처리방침</a>
+        <a href={app.data.supportPath}>고객지원</a>
+      </nav>
+    </header>
+  </div>
+
+  {latestRelease && (
+    <section id="latest" class="section" style="padding: 36px 0;">
+      <div class="container">
+        <div class="latest-box">
+          <div class="latest-box-head">
+            <div class="meta-line">
+              <strong style="color: var(--text);">최신 버전 {latestRelease.data.version}</strong>
+              {latestRelease.data.build && <span class="meta-dot mono">{latestRelease.data.build}</span>}
+              <span class="meta-dot">{latestRelease.data.channelLabel}</span>
+              <span class="meta-dot mono">{formatDateKo(latestRelease.data.date)}</span>
+            </div>
+            <a
+              href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(latestRelease)}/`}
+              class="text-link"
+            >
+              상세 릴리즈 노트 →
+            </a>
+          </div>
+          <h2>{latestRelease.data.title}</h2>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.94rem;">
+            {latestRelease.data.summary}
+          </p>
+          <ul class="latest-list">
+            {latestRelease.data.highlights.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>주요 기능</h2>
+      </div>
+
+      <div class="features-grid">
+        {app.data.highlights.map((item) => (
+          <div class="feature-block">
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+
+  <section id="screenshots" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>스크린샷</h2>
+      </div>
+
+      {landscapeShots.length > 0 && (
+        <div class="gallery-landscape" style={portraitShots.length > 0 ? 'margin-bottom: 28px;' : undefined}>
+          {landscapeShots.map((shot) => (
+            <figure class="shot-card">
+              <img src={shot.src} alt={shot.alt} loading="lazy" />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {portraitShots.length > 0 && (
+        <div class="gallery-portrait">
+          {portraitShots.map((shot) => (
+            <figure class="shot-card">
+              <img src={shot.src} alt={shot.alt} loading="lazy" />
+              <figcaption>{shot.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  {releases.length > 0 && (
+    <section id="releases" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>릴리즈 히스토리</h2>
+          <a href={`/apps/${app.data.slug}/releases/`} class="text-link">전체 이력 보기</a>
+        </div>
+
+        <div class="changelog-list">
+          {releases.map((rel, idx) => (
+            <a
+              href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(rel)}/`}
+              class="changelog-row"
+            >
+              <time class="changelog-date" datetime={rel.data.date.toISOString()}>
+                {formatDateKo(rel.data.date)}
+              </time>
+              <div class="changelog-tag">
+                <span class="mono">{rel.data.version}</span>
+                {idx === 0 && <small>최신</small>}
+              </div>
+              <div>
+                <h3 class="changelog-title">{rel.data.title}</h3>
+                <p class="changelog-summary">{rel.data.summary}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

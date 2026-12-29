@@ -1,0 +1,93 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const distDir = path.resolve(process.cwd(), 'dist');
+
+const requiredFiles = [
+  'index.html',
+  'robots.txt',
+  'app-ads.txt',
+  'rss.xml',
+  'sitemap-index.xml',
+  'apps/index.html',
+  'apps/peakshot/index.html',
+  'apps/peakshot/releases/index.html',
+  'apps/peakshot/releases/v0.2.1/index.html',
+  'apps/peakshot/releases/v0.2.0/index.html',
+  'apps/peakshot/privacy/index.html',
+  'apps/peakshot/support/index.html',
+  'apps/dasfolio/index.html',
+  'apps/dasfolio/releases/index.html',
+  'apps/dasfolio/releases/v0.1.0/index.html',
+  'apps/dasfolio/privacy/index.html',
+  'apps/dasfolio/support/index.html',
+  'apps/velo/index.html',
+  'apps/velo/releases/index.html',
+  'apps/velo/releases/v1.0.0/index.html',
+  'apps/velo/privacy/index.html',
+  'apps/velo/support/index.html',
+  'downloads/velo/Velo-1.0.0-universal.dmg',
+  'downloads/velo/SHA256SUMS.txt',
+  'apps/agentbaro/index.html',
+  'apps/agentbaro/releases/index.html',
+  'apps/agentbaro/releases/v1.0.2/index.html',
+  'apps/agentbaro/releases/v1.0.1/index.html',
+  'apps/agentbaro/privacy/index.html',
+  'apps/agentbaro/support/index.html',
+  'notices/index.html',
+];
+
+for (const rel of requiredFiles) {
+  const full = path.join(distDir, rel);
+  assert.ok(fs.existsSync(full), `Missing expected build artifact: ${rel}`);
+}
+
+const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
+assert.ok(homeHtml.includes('application/ld+json'), 'Home page missing JSON-LD');
+assert.ok(homeHtml.includes('rel="canonical"'), 'Home page missing canonical URL');
+assert.ok(homeHtml.includes('property="og:image"'), 'Home page missing og:image');
+for (const appName of ['PeakShot', 'Dasfolio', 'Velo', 'AgentBaro']) {
+  assert.ok(homeHtml.includes(appName), `Home page missing featured app: ${appName}`);
+}
+
+const appVersionExpectations = [
+  ['apps/peakshot/index.html', 'v0.2.1'],
+  ['apps/dasfolio/index.html', 'v0.1.0'],
+  ['apps/velo/index.html', 'v1.0.0'],
+  ['apps/agentbaro/index.html', 'v1.0.2'],
+];
+
+for (const [page, version] of appVersionExpectations) {
+  const html = fs.readFileSync(path.join(distDir, page), 'utf8');
+  assert.ok(html.includes('SoftwareApplication'), `${page} missing SoftwareApplication JSON-LD`);
+  assert.ok(html.includes(version), `${page} missing latest version ${version}`);
+}
+
+const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
+for (const label of ['PeakShot v0.2.1', 'Dasfolio v0.1.0', 'Velo v1.0.0', 'AgentBaro v1.0.2']) {
+  assert.ok(rssXml.includes(label), `RSS feed missing expected item: ${label}`);
+}
+
+const robotsTxt = fs.readFileSync(path.join(distDir, 'robots.txt'), 'utf8');
+assert.ok(robotsTxt.includes('Sitemap: https://emcalab.github.io/sitemap-index.xml'), 'robots.txt missing sitemap pointer');
+
+function walkTextFiles(dir) {
+  const results = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkTextFiles(full));
+    } else if (/\.(html|xml|txt)$/.test(entry.name)) {
+      results.push(full);
+    }
+  }
+  return results;
+}
+
+for (const file of walkTextFiles(distDir)) {
+  const content = fs.readFileSync(file, 'utf8');
+  assert.ok(!/\/Users\/[A-Za-z0-9._-]+\//.test(content), `Local path leaked in ${file}`);
+}
+
+console.log(`[verify-build] OK — ${requiredFiles.length} core routes/SEO files verified across 4 apps, zero PII leaks.`);

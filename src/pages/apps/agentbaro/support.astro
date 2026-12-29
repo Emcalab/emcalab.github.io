@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="AgentBaro 고객 지원 · FAQ — EmcaLab"
+  description="AgentBaro macOS 메뉴바 앱 설치 방법, 지원 CLI 및 자주 묻는 질문입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/agentbaro/">AgentBaro</a>
+        <span>/</span>
+        <span>고객 지원</span>
+      </nav>
+
+      <article class="prose">
+        <h1>AgentBaro 고객 지원 · FAQ</h1>
+        <p>AgentBaro는 Claude, Codex, Antigravity CLI의 사용량과 리셋 타이머를 가볍게 확인하는 macOS 네이티브 메뉴바 앱입니다.</p>
+
+        <h2>시스템 요구사항</h2>
+        <ul>
+          <li><strong>OS</strong>: macOS 14.0 (Sonoma) 이상 (Apple Silicon &amp; Intel Universal)</li>
+          <li><strong>지원 CLI</strong>: <code>claude</code>, <code>codex</code>, <code>agy</code> 중 하나 이상 설치 및 로컬 로그인</li>
+          <li><strong>라이선스</strong>: MIT License (무료 오픈소스)</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <ul>
+          <li><strong>Q. 백그라운드 데몬이 따로 설치되나요?</strong><br />아니요. 별도 <code>cron</code>이나 <code>launchd</code> 데몬 없이 앱 내부 타이머로만 동작하며, 앱을 종료하고 <code>/Applications/AgentBaro.app</code>을 휴지통으로 옮기면 깔끔하게 제거됩니다.</li>
+          <li><strong>Q. Claude 폴더 신뢰 안내가 떠요.</strong><br />보안상 폴더 신뢰 프롬프트를 자동 승인하지 않도록 설계되어 있습니다. 앱에 표시되는 일회용 터미널 명령을 한 번만 실행하시면 바로 연동됩니다.</li>
+        </ul>
+
+        <h2>문의 및 다운로드</h2>
+        <ul>
+          <li><strong>GitHub Issues</strong>: <a href="https://github.com/Emcalab/AgentBaro/issues" target="_blank" rel="noopener">github.com/Emcalab/AgentBaro/issues</a></li>
+          <li><strong>GitHub Releases</strong>: <a href="https://github.com/Emcalab/AgentBaro/releases" target="_blank" rel="noopener">github.com/Emcalab/AgentBaro/releases</a></li>
+          <li><strong>개인정보처리방침</strong>: <a href="/apps/agentbaro/privacy/">AgentBaro 개인정보처리방침</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

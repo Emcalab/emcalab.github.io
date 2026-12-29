@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Velo 개인정보처리방침 (Privacy Policy) — EmcaLab"
+  description="Velo macOS 네이티브 파일 탐색기의 로컬 우선 개인정보처리방침입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/velo/">Velo</a>
+        <span>/</span>
+        <span>개인정보처리방침</span>
+      </nav>
+
+      <article class="prose">
+        <h1>Velo 개인정보처리방침</h1>
+        <p class="muted" style="font-size: 0.88rem;">최종 업데이트: 2026년 12월 26일 · 개발자: EmcaLab</p>
+
+        <h2>1. 데이터 미수집 원칙</h2>
+        <p><strong>Velo</strong>는 100% 로컬에서 동작하는 macOS 네이티브 파일 탐색기입니다. EmcaLab은 사용자의 파일 목록, 검색어, 사진 메타데이터, SSH 접속 정보, 원격 서버 파일 등 어떠한 개인정보나 사용량 분석(Telemetry)도 외부 서버로 수집·전송하지 않습니다.</p>
+
+        <h2>2. 네트워크 연결이 발생하는 경우</h2>
+        <ul>
+          <li><strong>사용자 지정 원격 서버 연결</strong>: 사용자가 직접 선택한 SSH/SFTP, SMB, NFS, AFP 서버와의 통신에만 네트워크를 사용합니다.</li>
+          <li><strong>수동 업데이트 확인</strong>: 메뉴의 <code>Velo → Check for Updates…</code>를 실행할 때만 GitHub Releases 최신 버전 정보를 조회합니다.</li>
+        </ul>
+
+        <h2>3. 문의</h2>
+        <p>보안 및 개인정보 관련 문의는 <a href="/apps/velo/support/">Velo 고객지원 페이지</a> 또는 <a href="https://github.com/Emcalab" target="_blank" rel="noopener">EmcaLab 공식 채널</a>로 남겨 주세요.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

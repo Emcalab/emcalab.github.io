@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Velo 고객 지원 · FAQ — EmcaLab"
+  description="Velo macOS 파일 탐색기 설치 방법, 시스템 요구사항 및 지원 안내입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/velo/">Velo</a>
+        <span>/</span>
+        <span>고객 지원</span>
+      </nav>
+
+      <article class="prose">
+        <h1>Velo 고객 지원 · FAQ</h1>
+        <p>Velo는 Apple Silicon과 Intel을 모두 지원하는 Apple 공식 공증(Notarized) macOS 네이티브 키보드 파일 탐색기입니다.</p>
+
+        <h2>시스템 요구사항</h2>
+        <ul>
+          <li><strong>OS</strong>: macOS 14.0 (Sonoma) 이상</li>
+          <li><strong>아키텍처</strong>: Universal Binary (Apple Silicon <code>arm64</code> &amp; Intel <code>x86_64</code>)</li>
+          <li><strong>배포 방식</strong>: 무료 · Apple 공식 공증(Notarized) 직접 다운로드</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <ul>
+          <li><strong>Q. 설치 시 보안 경고가 뜨나요?</strong><br />공식 홈페이지에서 제공하는 DMG는 Apple 공식 공증(Notarized)을 완료해 Gatekeeper 경고 없이 바로 실행됩니다.</li>
+          <li><strong>Q. SSH 설정은 어떻게 불러오나요?</strong><br />기존 <code>~/.ssh/config</code>(<code>Include</code> 지시어 포함)를 자동으로 읽어오며, 사이드바 <code>+</code> 버튼으로 커스텀 서버를 직접 추가할 수도 있습니다.</li>
+        </ul>
+
+        <h2>다운로드 및 문의</h2>
+        <ul>
+          <li><strong>최신 버전 다운로드</strong>: <a href="/downloads/velo/Velo-1.0.0-universal.dmg" download>Velo-1.0.0-universal.dmg (3.6 MB)</a> · <a href="/downloads/velo/SHA256SUMS.txt" target="_blank" rel="noopener">SHA-256</a></li>
+          <li><strong>개발자 채널</strong>: <a href="https://github.com/Emcalab" target="_blank" rel="noopener">EmcaLab GitHub</a></li>
+          <li><strong>개인정보처리방침</strong>: <a href="/apps/velo/privacy/">Velo 개인정보처리방침</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

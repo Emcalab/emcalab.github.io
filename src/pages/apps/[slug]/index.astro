@@ -93,7 +93,13 @@ const softwareJsonLd = {
 
         <div class="action-row">
           {app.data.links.download && (
-            <a href={app.data.links.download} download class="btn btn-primary">
+            <a
+              href={app.data.links.download}
+              download={app.data.links.download.startsWith('/') ? true : undefined}
+              target={app.data.links.download.startsWith('http') ? '_blank' : undefined}
+              rel={app.data.links.download.startsWith('http') ? 'noopener' : undefined}
+              class="btn btn-primary"
+            >
               {app.data.links.downloadLabel ?? '다운로드'}
             </a>
           )}

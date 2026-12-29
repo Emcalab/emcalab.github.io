@@ -17,10 +17,13 @@ featured: true
 order: 2
 priceLabel: 무료 · 오픈소스 (MIT)
 applicationCategory: PhotographyApplication
-updatedAt: 2026-12-27
+updatedAt: 2026-12-29
 privacyPath: /apps/dasfolio/privacy/
 supportPath: /apps/dasfolio/support/
 links:
+  download: https://github.com/Emcalab/Dasfolio/releases/download/v0.1.1/Dasfolio-0.1.1-macos-arm64.dmg
+  downloadLabel: macOS 다운로드 (.dmg · 1.9MB)
+  checksum: https://github.com/Emcalab/Dasfolio/releases/download/v0.1.1/Dasfolio-0.1.1-macos-arm64.dmg.sha256
   github: https://github.com/Emcalab/Dasfolio
   releases: https://github.com/Emcalab/Dasfolio/releases
 highlights:

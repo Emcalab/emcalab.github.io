@@ -19,6 +19,8 @@ updatedAt: 2026-12-25
 privacyPath: /apps/agentbaro/privacy/
 supportPath: /apps/agentbaro/support/
 links:
+  download: https://github.com/Emcalab/AgentBaro/releases/download/v0.1.0/AgentBaro-0.1.0-macOS-adhoc.dmg
+  downloadLabel: macOS 다운로드 (.dmg · 3.0MB)
   github: https://github.com/Emcalab/AgentBaro
   releases: https://github.com/Emcalab/AgentBaro/releases
 highlights:

@@ -21,9 +21,9 @@ updatedAt: 2026-12-30
 privacyPath: /apps/dasfolio/privacy/
 supportPath: /apps/dasfolio/support/
 links:
-  download: https://github.com/Emcalab/Dasfolio/releases/download/v0.2.0/Dasfolio-0.2.0-macos-arm64.dmg
-  downloadLabel: macOS 다운로드 (.dmg · v0.2.0)
-  checksum: https://github.com/Emcalab/Dasfolio/releases/download/v0.2.0/Dasfolio-0.2.0-macos-arm64.dmg.sha256
+  download: https://github.com/Emcalab/Dasfolio/releases/download/v0.2.1/Dasfolio-0.2.1-macos-arm64.dmg
+  downloadLabel: macOS 다운로드 (.dmg · v0.2.1)
+  checksum: https://github.com/Emcalab/Dasfolio/releases/download/v0.2.1/Dasfolio-0.2.1-macos-arm64.dmg.sha256
   github: https://github.com/Emcalab/Dasfolio
   releases: https://github.com/Emcalab/Dasfolio/releases
 highlights:

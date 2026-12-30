@@ -19,6 +19,7 @@ const requiredFiles = [
   'apps/peakshot/support/index.html',
   'apps/dasfolio/index.html',
   'apps/dasfolio/releases/index.html',
+  'apps/dasfolio/releases/v0.2.1/index.html',
   'apps/dasfolio/releases/v0.2.0/index.html',
   'apps/dasfolio/releases/v0.1.1/index.html',
   'apps/dasfolio/releases/v0.1.0/index.html',
@@ -55,7 +56,7 @@ for (const appName of ['PeakShot', 'Dasfolio', 'Velo', 'AgentBaro']) {
 
 const appVersionExpectations = [
   ['apps/peakshot/index.html', 'v0.2.1'],
-  ['apps/dasfolio/index.html', 'v0.2.0'],
+  ['apps/dasfolio/index.html', 'v0.2.1'],
   ['apps/velo/index.html', 'v1.0.0'],
   ['apps/agentbaro/index.html', 'v1.0.2'],
 ];
@@ -69,14 +70,14 @@ for (const [page, version] of appVersionExpectations) {
 for (const [page, dmg] of [
   ['apps/velo/index.html', 'Velo-1.0.0-universal.dmg'],
   ['apps/agentbaro/index.html', 'AgentBaro-0.1.0-macOS-adhoc.dmg'],
-  ['apps/dasfolio/index.html', 'Dasfolio-0.2.0-macos-arm64.dmg'],
+  ['apps/dasfolio/index.html', 'Dasfolio-0.2.1-macos-arm64.dmg'],
 ]) {
   const html = fs.readFileSync(path.join(distDir, page), 'utf8');
   assert.ok(html.includes(dmg), `${page} missing direct download link: ${dmg}`);
 }
 
 const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
-for (const label of ['PeakShot v0.2.1', 'Dasfolio v0.2.0', 'Velo v1.0.0', 'AgentBaro v1.0.2']) {
+for (const label of ['PeakShot v0.2.1', 'Dasfolio v0.2.1', 'Velo v1.0.0', 'AgentBaro v1.0.2']) {
   assert.ok(rssXml.includes(label), `RSS feed missing expected item: ${label}`);
 }
 

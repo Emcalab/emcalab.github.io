@@ -28,6 +28,7 @@ const apps = defineCollection({
         downloadLabel: z.string().optional(),
         checksum: z.string().optional(),
         appStore: z.string().url().optional(),
+        oneStore: z.string().url().optional(),
         googlePlay: z.string().url().optional(),
         github: z.string().url().optional(),
         releases: z.string().url().optional(),

@@ -105,7 +105,12 @@ const softwareJsonLd = {
           )}
           {app.data.links.appStore && (
             <a href={app.data.links.appStore} target="_blank" rel="noopener" class="btn btn-primary">
-              App Store
+              App Store (iOS)
+            </a>
+          )}
+          {app.data.links.oneStore && (
+            <a href={app.data.links.oneStore} target="_blank" rel="noopener" class="btn btn-primary">
+              ONE store (Android)
             </a>
           )}
           {app.data.links.googlePlay && (

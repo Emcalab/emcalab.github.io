@@ -8,8 +8,8 @@ platforms:
   - macOS (Apple Silicon)
   - iOS
   - Android
-status: open-source
-statusLabel: 오픈소스 공개 (MIT) · 모바일 준비 중
+status: live
+statusLabel: 정식 출시 (macOS · App Store · ONE store)
 accent: '#60A5FA'
 icon: /images/dasfolio/icon.png
 heroImage: /images/dasfolio/card_01_dashboard.jpg
@@ -17,13 +17,15 @@ featured: true
 order: 2
 priceLabel: 무료 · 오픈소스 (MIT)
 applicationCategory: PhotographyApplication
-updatedAt: 2026-12-30
+updatedAt: 2026-12-31
 privacyPath: /apps/dasfolio/privacy/
 supportPath: /apps/dasfolio/support/
 links:
   download: https://github.com/Emcalab/Dasfolio/releases/download/v0.2.1/Dasfolio-0.2.1-macos-arm64.dmg
   downloadLabel: macOS 다운로드 (.dmg · v0.2.1)
   checksum: https://github.com/Emcalab/Dasfolio/releases/download/v0.2.1/Dasfolio-0.2.1-macos-arm64.dmg.sha256
+  appStore: https://apps.apple.com/app/dasfolio/id6852638968
+  oneStore: https://m.onestore.co.kr/v2/ko-kr/app/0001016430
   github: https://github.com/Emcalab/Dasfolio
   releases: https://github.com/Emcalab/Dasfolio/releases
 highlights:
@@ -33,8 +35,8 @@ highlights:
     description: 본인 Cloudflare 비공개 R2·Worker(무료 티어)를 연결해 Mac 포트를 열지 않고 원본 화질·EXIF 그대로 24시간~30일 자동 만료 링크와 PIN으로 안전하게 공유합니다.
   - title: 100% 온디바이스 Apple Silicon AI · 그룹 모드 & 되돌리기
     description: CoreML(ANE) 얼굴 Re-ID(그룹 모드·ㄱㄴㄷ 정렬·작업 내역 원클릭 되돌리기), Metal(MPS) SigLIP 2 한국어 장면 검색, 4단계 하이브리드 위치 복원을 로컬에서 실행합니다.
-  - title: 실시간 시스템 자가진단 & 모바일 자동 백업
-    description: 프리뷰 폴백·저장소 잠김·워커 이상을 기능과 파일 단위로 알리고 사용자 확인 후 무중단 복구하며, iOS·Android 앱에서 SHA-256 중복 방지 Wi-Fi 자동 백업을 지원합니다.
+  - title: 실시간 시스템 자가진단 & 모바일 자동·선택 백업
+    description: 프리뷰 폴백·저장소 잠김·워커 이상을 기능과 파일 단위로 알리고 사용자 확인 후 무중단 복구하며, iOS·Android 앱에서 SHA-256 중복 방지 자동 백업과 원하는 사진만 골라 올리는 선택 사진 백업을 지원합니다.
 screenshots:
   - src: /images/dasfolio/card_01_dashboard.jpg
     alt: Dasfolio macOS 라이브러리 대시보드 화면
@@ -99,5 +101,5 @@ keywords:
 - **인물 AI 강화**: `그룹(여러 명)` 모드, 사진순/이름순(ㄱㄴㄷ) 정렬, 대표 얼굴 제안 실시간 자동완성·위치 고정, 하단 바 실시간 Re-ID 진행률 및 원클릭 되돌리기(`작업 내역`)를 제공합니다.
 - **앨범 관리 & 전체 DB 백업/복원**: 4종 정렬, 인라인 이름 변경, 수동 대표사진(베스트샷) 지정, 정규식(`.*`) 앨범 검색 피커와 Mac 포맷·신규 설치 후에도 바로 복원 가능한 원클릭 `.db` 백업/복원을 지원합니다.
 - **안전한 외장하드 운용 & 자가진단**: 중단·재개 인덱싱, 무결성 감사(`audit`), 원클릭 `안전 분리`, 멀티 탭 단일 SSE 연결 공유, 실시간 `시스템 자가진단(Self-Diagnostic)` 및 사용자 확인 기반 무중단 복구를 지원합니다.
-- **모바일 컴패니언(iOS · Android)**: Tailscale E2E 암호화로 본인 Mac DAS에 직결하여 전체 아카이브를 열람하고 새 사진만 중복 없이 자동 백업합니다.
+- **모바일 컴패니언(iOS App Store · Android ONE store)**: Tailscale E2E 암호화로 본인 Mac DAS에 직결하여 보관함(4종 정렬·2/3/4열 그리드)과 연/월 타임라인 스크러버로 탐색하고, 자동 백업 또는 원하는 사진만 고르는 선택 사진 백업을 중복 없이 수행합니다. ([서버 설정 · 가족 초대 A to Z 가이드](https://github.com/Emcalab/Dasfolio/blob/main/docs/MOBILE_SETUP_GUIDE.md))
 - **지원 환경**: macOS 13.0 (Ventura) 이상 · Apple Silicon (`arm64`) 전용 · MIT 오픈소스 라이선스

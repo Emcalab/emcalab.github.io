@@ -2,7 +2,7 @@
 slug: dasfolio
 name: Dasfolio
 tagline: Apple Silicon macOS를 위한 로컬 우선 DAS 사진 · RAW · 동영상 아카이브 매니저
-summary: 외장 DAS 스토리지의 수십만 장 RAW·사진·동영상을 클라우드 전송 없이 100% 로컬에서 색인·검색하고, CoreML 얼굴 Re-ID·SigLIP 2 장면 검색·4단계 위치 복원·모바일 자동 백업까지 지원하는 오픈소스 아카이브 매니저입니다.
+summary: 외장 DAS 스토리지의 수십만 장 RAW·사진·동영상을 클라우드 전송 없이 100% 로컬에서 색인·검색하고, CoreML 얼굴 Re-ID·선택형 반려동물(고양이·강아지) 개체 Re-ID·SigLIP 2 장면 검색·4단계 위치 복원·모바일 자동 백업까지 지원하는 오픈소스 아카이브 매니저입니다.
 category: cross-platform
 platforms:
   - macOS (Apple Silicon)
@@ -17,7 +17,7 @@ featured: true
 order: 2
 priceLabel: 무료 · 오픈소스 (MIT)
 applicationCategory: PhotographyApplication
-updatedAt: 2026-12-31
+updatedAt: 2027-01-01
 privacyPath: /apps/dasfolio/privacy/
 supportPath: /apps/dasfolio/support/
 links:
@@ -33,8 +33,8 @@ highlights:
     description: 가벼운 SQLite(WAL+FTS5) DB와 썸네일은 Mac 로컬에, 대용량 RAW 원본·백업은 외장 DAS에 보관해 DAS를 분리해도 아카이브 검색이 가능합니다.
   - title: 포트 개방 없는 만료형 외부 링크 공유 (BYOC R2)
     description: 본인 Cloudflare 비공개 R2·Worker(무료 티어)를 연결해 Mac 포트를 열지 않고 원본 화질·EXIF 그대로 24시간~30일 자동 만료 링크와 PIN으로 안전하게 공유합니다.
-  - title: 100% 온디바이스 Apple Silicon AI · 그룹 모드 & 되돌리기
-    description: CoreML(ANE) 얼굴 Re-ID(그룹 모드·ㄱㄴㄷ 정렬·작업 내역 원클릭 되돌리기), Metal(MPS) SigLIP 2 한국어 장면 검색, 4단계 하이브리드 위치 복원을 로컬에서 실행합니다.
+  - title: 100% 온디바이스 Apple Silicon AI · 인물 & 선택형 반려동물 Re-ID
+    description: CoreML(ANE) 얼굴 Re-ID(그룹 모드·ㄱㄴㄷ 정렬·작업 내역 원클릭 되돌리기), 선택형 고양이·강아지 개체 Re-ID(Apple Vision + DINOv2), Metal(MPS) SigLIP 2 한국어 장면 검색, 4단계 하이브리드 위치 복원을 로컬에서 실행합니다.
   - title: 실시간 시스템 자가진단 & 모바일 자동·선택 백업
     description: 프리뷰 폴백·저장소 잠김·워커 이상을 기능과 파일 단위로 알리고 사용자 확인 후 무중단 복구하며, iOS·Android 앱에서 SHA-256 중복 방지 자동 백업과 원하는 사진만 골라 올리는 선택 사진 백업을 지원합니다.
 screenshots:
@@ -74,6 +74,10 @@ screenshots:
     alt: Dasfolio 실시간 시스템 자가진단 및 사용자 확인 복구 화면
     caption: 실시간 시스템 자가진단 · 사용자 확인 기반 무중단 복구
     orientation: landscape
+  - src: /images/dasfolio/card_10_pet_reid.jpg
+    alt: Dasfolio 선택형 반려동물(고양이·강아지) 인식 및 개체별 Re-ID 화면
+    caption: 선택형 반려동물(고양이·강아지) 인식 · Apple Vision + DINOv2 개체 Re-ID
+    orientation: landscape
   - src: /images/dasfolio/mobile_01_timeline_backup.jpg
     alt: Dasfolio 모바일 타임라인 및 백업 배지 화면
     caption: 모바일 타임라인 · 백업 완료 배지
@@ -100,6 +104,7 @@ keywords:
   - 외장하드 DAS RAW 관리
   - 로컬 AI 사진 검색
   - Apple Silicon CoreML
+  - 반려동물 사진 인식 Re-ID
   - 셀프호스팅 사진 백업
   - EmcaLab
 ---
@@ -111,6 +116,7 @@ keywords:
 - **지원 포맷**: `CR2`, `CR3`, `NEF`, `ARW`, `RAF`, `ORF`, `RW2`, `DNG`, `HEIC`, `JPG`, `PNG`, `MOV`, `MP4` 및 `RAW+JPG` 자동 페어링
 - **만료형 외부 링크 공유 (BYOC Cloudflare R2)**: Mac 포트를 열지 않고 본인 Cloudflare 비공개 R2·Worker(무료 티어)로 원본 화질·EXIF 보존 웹 링크(24시간~30일 자동 영구 삭제 · PIN 보호 · 즉시 폐기 · QR 코드)를 공유합니다.
 - **인물 AI 강화**: `그룹(여러 명)` 모드, 사진순/이름순(ㄱㄴㄷ) 정렬, 대표 얼굴 제안 실시간 자동완성·위치 고정, 하단 바 실시간 Re-ID 진행률 및 원클릭 되돌리기(`작업 내역`)를 제공합니다.
+- **선택형 반려동물(고양이·강아지) 개체 Re-ID**: 기본 OFF의 옵트인 방식으로 `🐱 고양이`·`🐶 강아지`를 개별 선택해 감지하고(원거리 길고양이/배경 자동 제외 필터 포함), Apple Vision(ANE) + DINOv2(Apache 2.0)로 사람·종별 DB 및 임베딩을 완전히 격리해 관리하며 기존 v1.2.0 모바일 앱과도 하위호환됩니다.
 - **앨범 관리 & 전체 DB 백업/복원**: 4종 정렬, 인라인 이름 변경, 수동 대표사진(베스트샷) 지정, 정규식(`.*`) 앨범 검색 피커와 Mac 포맷·신규 설치 후에도 바로 복원 가능한 원클릭 `.db` 백업/복원을 지원합니다.
 - **안전한 외장하드 운용 & 자가진단**: 중단·재개 인덱싱, 무결성 감사(`audit`), 원클릭 `안전 분리`, 멀티 탭 단일 SSE 연결 공유, 실시간 `시스템 자가진단(Self-Diagnostic)` 및 사용자 확인 기반 무중단 복구를 지원합니다.
 - **모바일 컴패니언(iOS App Store · Android ONE store)**: Tailscale E2E 암호화로 본인 Mac DAS에 직결하여 보관함(4종 정렬·2/3/4열 그리드)과 연/월 타임라인 스크러버로 탐색하고, 자동 백업 또는 원하는 사진만 고르는 선택 사진 백업을 중복 없이 수행합니다. ([서버 설정 · 가족 초대 A to Z 가이드](https://github.com/Emcalab/Dasfolio/blob/main/docs/MOBILE_SETUP_GUIDE.md))

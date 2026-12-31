@@ -78,9 +78,21 @@ screenshots:
     alt: Dasfolio 모바일 타임라인 및 백업 배지 화면
     caption: 모바일 타임라인 · 백업 완료 배지
     orientation: portrait
+  - src: /images/dasfolio/mobile_02_albums_folders.jpg
+    alt: Dasfolio 모바일 폴더별 앨범 탐색 화면
+    caption: 모바일 폴더별 앨범 · 4종 정렬
+    orientation: portrait
+  - src: /images/dasfolio/mobile_03_viewer_exif.jpg
+    alt: Dasfolio 모바일 3-슬롯 뷰어 및 EXIF 화면
+    caption: 모바일 3-슬롯 스와이프 뷰어 · EXIF
+    orientation: portrait
   - src: /images/dasfolio/mobile_04_auto_backup.jpg
     alt: Dasfolio 모바일 SHA-256 중복 방지 자동 백업 화면
-    caption: 모바일 SHA-256 중복 방지 자동 백업
+    caption: 모바일 SHA-256 선택 · 자동 백업
+    orientation: portrait
+  - src: /images/dasfolio/mobile_05_map_privacy.jpg
+    alt: Dasfolio 모바일 여행 지도 및 보안 직결 화면
+    caption: 모바일 여행 지도 · Tailscale E2E 직결
     orientation: portrait
 keywords:
   - Dasfolio

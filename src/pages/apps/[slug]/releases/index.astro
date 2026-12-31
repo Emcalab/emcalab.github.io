@@ -1,4 +1,5 @@
 ---
+import { render } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import {
   formatDateKo,
@@ -17,6 +18,12 @@ export async function getStaticPaths() {
 
 const { app } = Astro.props;
 const releases = await getReleasesForApp(app.data.slug);
+const renderedReleases = await Promise.all(
+  releases.map(async (rel) => ({
+    rel,
+    Content: (await render(rel)).Content,
+  }))
+);
 ---
 
 <BaseLayout
@@ -38,17 +45,17 @@ const releases = await getReleasesForApp(app.data.slug);
       <div class="section-header">
         <div>
           <h1 style="margin: 0; font-size: 1.85rem; letter-spacing: -0.03em;">{app.data.name} 릴리즈 노트</h1>
-          <p class="section-subtitle">버전별 주요 변경사항과 배포 이력입니다.</p>
+          <p class="section-subtitle">버전별 주요 변경사항과 상세 배포 이력입니다.</p>
         </div>
         <a href={`/apps/${app.data.slug}/`} class="text-link">← {app.data.name} 소개로</a>
       </div>
 
       <div>
-        {releases.map((rel, idx) => (
-          <article class="release-entry">
+        {renderedReleases.map(({ rel, Content }, idx) => (
+          <article class="release-entry" id={getReleaseVersionSlug(rel)}>
             <div class="latest-box-head">
               <div class="meta-line">
-                <strong class="mono" style="color: var(--text); font-size: 0.92rem;">{rel.data.version}</strong>
+                <strong class="mono" style="color: var(--text); font-size: 0.94rem;">{rel.data.version}</strong>
                 {rel.data.build && <span class="meta-dot mono">{rel.data.build}</span>}
                 {idx === 0 && <span class="meta-dot" style="color: var(--text); font-weight: 600;">최신</span>}
                 <span class="meta-dot">{rel.data.channelLabel}</span>
@@ -58,20 +65,26 @@ const releases = await getReleasesForApp(app.data.slug);
                 href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(rel)}/`}
                 class="text-link"
               >
-                상세 보기 →
+                고유 링크 →
               </a>
             </div>
-            <h2 style="margin: 8px 0 6px; font-size: 1.15rem;">
+            <h2 style="margin: 8px 0 6px; font-size: 1.25rem;">
               <a href={`/apps/${app.data.slug}/releases/${getReleaseVersionSlug(rel)}/`}>
                 {rel.data.title}
               </a>
             </h2>
-            <p style="margin: 0; color: var(--text-secondary); font-size: 0.93rem;">{rel.data.summary}</p>
-            <ul class="latest-list">
-              {rel.data.highlights.map((h) => (
-                <li>{h}</li>
-              ))}
-            </ul>
+            <p style="margin: 0 0 14px; color: var(--text-secondary); font-size: 0.94rem;">{rel.data.summary}</p>
+            <div class="latest-box" style="margin-bottom: 18px; padding: 16px 20px;">
+              <strong style="font-size: 0.86rem;">핵심 요약</strong>
+              <ul class="latest-list" style="margin-top: 8px;">
+                {rel.data.highlights.map((h) => (
+                  <li>{h}</li>
+                ))}
+              </ul>
+            </div>
+            <div class="prose">
+              <Content />
+            </div>
           </article>
         ))}
       </div>

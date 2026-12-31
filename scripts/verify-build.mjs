@@ -15,6 +15,7 @@ const requiredFiles = [
   'apps/peakshot/releases/index.html',
   'apps/peakshot/releases/v0.2.1/index.html',
   'apps/peakshot/releases/v0.2.0/index.html',
+  'apps/peakshot/releases/v0.1.0/index.html',
   'apps/peakshot/privacy/index.html',
   'apps/peakshot/support/index.html',
   'apps/dasfolio/index.html',
@@ -38,6 +39,7 @@ const requiredFiles = [
   'apps/agentbaro/releases/index.html',
   'apps/agentbaro/releases/v1.0.2/index.html',
   'apps/agentbaro/releases/v1.0.1/index.html',
+  'apps/agentbaro/releases/v1.0.0/index.html',
   'apps/agentbaro/privacy/index.html',
   'apps/agentbaro/support/index.html',
   'notices/index.html',
@@ -76,6 +78,24 @@ for (const [page, dmg] of [
 ]) {
   const html = fs.readFileSync(path.join(distDir, page), 'utf8');
   assert.ok(html.includes(dmg), `${page} missing direct download link: ${dmg}`);
+}
+
+const dasfolioPage = fs.readFileSync(path.join(distDir, 'apps/dasfolio/index.html'), 'utf8');
+for (let i = 1; i <= 9; i++) {
+  assert.ok(dasfolioPage.includes(`card_0${i}_`), `Dasfolio page missing card_0${i}`);
+}
+for (let i = 1; i <= 5; i++) {
+  assert.ok(dasfolioPage.includes(`mobile_0${i}_`), `Dasfolio page missing mobile_0${i}`);
+}
+
+const veloPage = fs.readFileSync(path.join(distDir, 'apps/velo/index.html'), 'utf8');
+for (let i = 1; i <= 7; i++) {
+  assert.ok(veloPage.includes(`card_0${i}_`), `Velo page missing card_0${i}`);
+}
+
+for (const app of ['peakshot', 'dasfolio', 'velo', 'agentbaro']) {
+  const relHtml = fs.readFileSync(path.join(distDir, `apps/${app}/releases/index.html`), 'utf8');
+  assert.ok(relHtml.includes('class="prose"'), `${app} releases page missing rendered prose body`);
 }
 
 const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');

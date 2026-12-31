@@ -209,7 +209,11 @@ const softwareJsonLd = {
       </div>
 
       {landscapeShots.length > 0 && (
-        <div class="gallery-landscape" style={portraitShots.length > 0 ? 'margin-bottom: 28px;' : undefined}>
+        <div
+          class="gallery-landscape"
+          data-odd={landscapeShots.length % 2 === 1 ? 'true' : 'false'}
+          style={portraitShots.length > 0 ? 'margin-bottom: 28px;' : undefined}
+        >
           {landscapeShots.map((shot) => (
             <figure class="shot-card">
               <img src={shot.src} alt={shot.alt} loading="lazy" />
@@ -220,7 +224,7 @@ const softwareJsonLd = {
       )}
 
       {portraitShots.length > 0 && (
-        <div class="gallery-portrait">
+        <div class="gallery-portrait" data-count={String(portraitShots.length)}>
           {portraitShots.map((shot) => (
             <figure class="shot-card">
               <img src={shot.src} alt={shot.alt} loading="lazy" />

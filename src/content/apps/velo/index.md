@@ -32,6 +32,10 @@ highlights:
   - title: 직접 SSH/SFTP 탐색 & 플로팅 전송 진행 카드
     description: ~/.ssh/config(Include 포함)로 원격 폴더를 로컬처럼 탐색하고 드래그 SCP(⌥⌘U) 및 대용량 복사 시 우하단 플로팅 카드로 %·바이트·MB/s·ETA를 실시간 확인합니다.
 screenshots:
+  - src: /images/velo/card_07_space_map.jpg
+    alt: Velo 인라인 디스크 공간 트리맵 Space Map 화면
+    caption: v1.1.0 신규 · 인라인 APFS 디스크 공간 트리맵 (Space Map · ⌘⇧U) & Dev Cache 필터
+    orientation: landscape
   - src: /images/velo/card_01_native_explorer.jpg
     alt: Velo 키보드 중심 네이티브 파일 탐색기 화면
     caption: Keyboard-First 네이티브 탐색기 · ⌘P 빠른 이동
@@ -55,10 +59,6 @@ screenshots:
   - src: /images/velo/card_06_native_design.jpg
     alt: Velo macOS 라이트 다크 네이티브 디자인 화면
     caption: Apple 공식 공증 Universal Binary · 라이트/다크 모드
-    orientation: landscape
-  - src: /images/velo/card_07_space_map.jpg
-    alt: Velo 인라인 디스크 공간 트리맵 Space Map 화면
-    caption: 인라인 APFS 디스크 공간 트리맵 (Space Map · ⌘⇧U) & Dev Cache 필터
     orientation: landscape
 keywords:
   - Velo

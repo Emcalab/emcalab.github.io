@@ -16,7 +16,7 @@ featured: true
 order: 1
 priceLabel: 무료 (광고 포함)
 applicationCategory: PhotographyApplication
-updatedAt: 2026-12-26
+updatedAt: 2026-12-29
 privacyPath: /apps/peakshot/privacy/
 supportPath: /apps/peakshot/support/
 links: {}

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="BayWatch 고객 지원 · FAQ — EmcaLab"
+  description="BayWatch macOS 메뉴바 앱 설치 방법, smartmontools 연동 및 자주 묻는 질문입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/baywatch/">BayWatch</a>
+        <span>/</span>
+        <span>고객 지원</span>
+      </nav>
+
+      <article class="prose">
+        <h1>BayWatch 고객 지원 · FAQ</h1>
+        <p>BayWatch는 내장 Apple Silicon NVMe SSD와 외장 멀티 베이 DAS(HDD/SSD)의 S.M.A.R.T. 건강도와 온도를 가볍게 감시하는 macOS 네이티브 메뉴바 앱입니다.</p>
+
+        <h2>시스템 요구사항</h2>
+        <ul>
+          <li><strong>OS</strong>: macOS 14.0 (Sonoma) 이상 (Apple Silicon &amp; Intel Universal · Apple 공증)</li>
+          <li><strong>S.M.A.R.T. 도구</strong>: Homebrew <code>smartmontools</code> (<code>brew install smartmontools</code>, 최신 macOS 내장 NVMe 지원은 <code>8.0+</code> 권장)</li>
+          <li><strong>라이선스</strong>: MIT License (무료 오픈소스)</li>
+        </ul>
+
+        <h2>자주 묻는 질문</h2>
+        <ul>
+          <li><strong>Q. 일부 USB 외장하드에 <code>USB SMART 미지원</code>이라고 떠요.</strong><br />macOS 기본 USB 대용량 저장장치 드라이버는 S.M.A.R.T. 패스스루를 제공하지 않는 경우가 많습니다. BayWatch는 이를 오류로 오표시하지 않고 분리해 볼륨 용량과 안전 추출 기능을 그대로 제공합니다. Thunderbolt(PCIe/AHCI·NVMe) DAS나 SAT 드라이버가 설치된 외장 브릿지에서는 S.M.A.R.T. 상세 수치가 표시됩니다.</li>
+          <li><strong>Q. 자동 폴링이 절전 중인 외장 HDD를 깨우지 않나요?</strong><br />기본 활성화된 <strong>HDD 절전 친화 폴링</strong> 모드는 IOKit 메모리 내 디스크 I/O 연산 카운터에 변화가 없는 유휴 외장 HDD의 경우 <code>smartctl</code> 실행을 건너뛰어 스핀업을 유발하지 않습니다. 필요할 때 카드의 <code>지금 점검</code> 또는 상단 <code>새로고침</code>으로 즉시 조회할 수 있습니다.</li>
+          <li><strong>Q. 내장 Apple Silicon SSD에서 <code>빠른 진단</code> 버튼이 안 보여요.</strong><br />macOS의 <code>IONVMeSMARTInterface</code>는 읽기 전용으로 NVMe 자가진단 명령(opcode <code>0x14</code>)을 지원하지 않습니다. 따라서 BayWatch는 지원되는 ATA/SATA 드라이브에만 빠른 자가진단(<code>smartctl -t short</code>)을 활성화합니다.</li>
+          <li><strong>Q. 백그라운드 데몬이 남나요?</strong><br />아니요. 별도 <code>cron</code>이나 <code>launchd</code> 데몬 없이 앱 내부 타이머로만 동작하며, 앱을 종료하고 <code>/Applications/BayWatch.app</code>을 휴지통으로 옮기면 깔끔하게 제거됩니다.</li>
+        </ul>
+
+        <h2>문의 및 다운로드</h2>
+        <ul>
+          <li><strong>macOS 다운로드 (Apple 공증 Universal)</strong>: <a href="https://github.com/Emcalab/BayWatch/releases/download/v0.1.0/BayWatch-0.1.0-macOS.dmg" target="_blank" rel="noopener">BayWatch-0.1.0-macOS.dmg (3.4 MB)</a></li>
+          <li><strong>GitHub Releases</strong>: <a href="https://github.com/Emcalab/BayWatch/releases" target="_blank" rel="noopener">github.com/Emcalab/BayWatch/releases</a></li>
+          <li><strong>GitHub Issues</strong>: <a href="https://github.com/Emcalab/BayWatch/issues" target="_blank" rel="noopener">github.com/Emcalab/BayWatch/issues</a></li>
+          <li><strong>개인정보처리방침</strong>: <a href="/apps/baywatch/privacy/">BayWatch 개인정보처리방침</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

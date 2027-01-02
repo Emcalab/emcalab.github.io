@@ -7,8 +7,8 @@ category: mobile
 platforms:
   - iOS
   - Android
-status: review
-statusLabel: App Store 심사 중 · Android 준비 중
+status: live
+statusLabel: ONE store 출시 (v0.2.1) · App Store 심사 중
 accent: '#FB923C'
 icon: /images/peakshot/icon.png
 heroImage: /images/peakshot/mobile_01_home_peak.jpg
@@ -16,10 +16,11 @@ featured: true
 order: 1
 priceLabel: 무료 (광고 포함)
 applicationCategory: PhotographyApplication
-updatedAt: 2026-12-29
+updatedAt: 2027-01-02
 privacyPath: /apps/peakshot/privacy/
 supportPath: /apps/peakshot/support/
-links: {}
+links:
+  oneStore: https://m.onestore.co.kr/v2/ko-kr/app/0001016442
 highlights:
   - title: 시즌 희소성 기반 출사지 추천
     description: 지금 피크 · 이번 주말 · 1~2주 뒤 · 한 달 뒤 · 내 주변 · 연중 핫플을 분리해 한정 개화·단풍·설경 스팟을 놓치지 않게 추천합니다.

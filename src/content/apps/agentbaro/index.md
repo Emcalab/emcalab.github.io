@@ -15,12 +15,12 @@ featured: true
 order: 4
 priceLabel: 무료 · 오픈소스 (MIT)
 applicationCategory: DeveloperApplication
-updatedAt: 2026-12-25
+updatedAt: 2027-01-02
 privacyPath: /apps/agentbaro/privacy/
 supportPath: /apps/agentbaro/support/
 links:
-  download: https://github.com/Emcalab/AgentBaro/releases/download/v0.1.0/AgentBaro-0.1.0-macOS-adhoc.dmg
-  downloadLabel: macOS 다운로드 (.dmg · 3.0MB)
+  download: https://github.com/Emcalab/AgentBaro/releases/download/v0.1.0/AgentBaro-0.1.0-macOS.dmg
+  downloadLabel: macOS 다운로드 (.dmg · 3.0MB · Apple 공증)
   github: https://github.com/Emcalab/AgentBaro
   releases: https://github.com/Emcalab/AgentBaro/releases
 highlights:

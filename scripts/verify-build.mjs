@@ -50,6 +50,12 @@ const requiredFiles = [
   'apps/globeroll/privacy/index.html',
   'apps/globeroll/support/index.html',
   'images/globeroll/feature_banner.png',
+  'apps/baywatch/index.html',
+  'apps/baywatch/releases/index.html',
+  'apps/baywatch/releases/v0.1.0/index.html',
+  'apps/baywatch/privacy/index.html',
+  'apps/baywatch/support/index.html',
+  'images/baywatch/icon.png',
   'notices/index.html',
 ];
 
@@ -62,7 +68,7 @@ const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 assert.ok(homeHtml.includes('application/ld+json'), 'Home page missing JSON-LD');
 assert.ok(homeHtml.includes('rel="canonical"'), 'Home page missing canonical URL');
 assert.ok(homeHtml.includes('property="og:image"'), 'Home page missing og:image');
-for (const appName of ['PeakShot', 'GlobeRoll', 'Dasfolio', 'Velo', 'AgentBaro']) {
+for (const appName of ['PeakShot', 'GlobeRoll', 'Dasfolio', 'Velo', 'AgentBaro', 'BayWatch']) {
   assert.ok(homeHtml.includes(appName), `Home page missing featured app: ${appName}`);
 }
 
@@ -72,6 +78,7 @@ const appVersionExpectations = [
   ['apps/dasfolio/index.html', 'v1.2.1'],
   ['apps/velo/index.html', 'v1.1.0'],
   ['apps/agentbaro/index.html', 'v1.0.2'],
+  ['apps/baywatch/index.html', 'v0.1.0'],
 ];
 
 for (const [page, version] of appVersionExpectations) {
@@ -83,6 +90,7 @@ for (const [page, version] of appVersionExpectations) {
 for (const [page, expectedLink] of [
   ['apps/velo/index.html', 'Velo-1.1.0-universal.dmg'],
   ['apps/agentbaro/index.html', 'AgentBaro-0.1.0-macOS-adhoc.dmg'],
+  ['apps/baywatch/index.html', 'BayWatch-0.1.0-macOS.dmg'],
   ['apps/dasfolio/index.html', 'Dasfolio-1.2.1-macos-arm64.dmg'],
   ['apps/peakshot/index.html', 'https://m.onestore.co.kr/v2/ko-kr/app/0001016442'],
 ]) {
@@ -108,13 +116,13 @@ for (let i = 1; i <= 6; i++) {
   assert.ok(globerollPage.includes(`mobile_0${i}_`), `GlobeRoll page missing mobile_0${i}`);
 }
 
-for (const app of ['peakshot', 'globeroll', 'dasfolio', 'velo', 'agentbaro']) {
+for (const app of ['peakshot', 'globeroll', 'dasfolio', 'velo', 'agentbaro', 'baywatch']) {
   const relHtml = fs.readFileSync(path.join(distDir, `apps/${app}/releases/index.html`), 'utf8');
   assert.ok(relHtml.includes('class="prose"'), `${app} releases page missing rendered prose body`);
 }
 
 const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
-for (const label of ['PeakShot v0.2.1', 'GlobeRoll v0.1.0', 'Dasfolio v1.2.1', 'Velo v1.1.0', 'AgentBaro v1.0.2']) {
+for (const label of ['PeakShot v0.2.1', 'GlobeRoll v0.1.0', 'Dasfolio v1.2.1', 'Velo v1.1.0', 'AgentBaro v1.0.2', 'BayWatch v0.1.0']) {
   assert.ok(rssXml.includes(label), `RSS feed missing expected item: ${label}`);
 }
 
@@ -139,4 +147,4 @@ for (const file of walkTextFiles(distDir)) {
   assert.ok(!/\/Users\/[A-Za-z0-9._-]+\//.test(content), `Local path leaked in ${file}`);
 }
 
-console.log(`[verify-build] OK — ${requiredFiles.length} core routes/SEO files verified across 5 apps, zero PII leaks.`);
+console.log(`[verify-build] OK — ${requiredFiles.length} core routes/SEO files verified across 6 apps, zero PII leaks.`);

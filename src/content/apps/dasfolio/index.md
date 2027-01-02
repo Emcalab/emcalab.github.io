@@ -17,7 +17,7 @@ featured: true
 order: 2
 priceLabel: 무료 · 오픈소스 (MIT)
 applicationCategory: PhotographyApplication
-updatedAt: 2027-01-01
+updatedAt: 2027-01-02
 privacyPath: /apps/dasfolio/privacy/
 supportPath: /apps/dasfolio/support/
 links:
@@ -35,8 +35,8 @@ highlights:
     description: 본인 Cloudflare 비공개 R2·Worker(무료 티어)를 연결해 Mac 포트를 열지 않고 원본 화질·EXIF 그대로 24시간~30일 자동 만료 링크와 PIN으로 안전하게 공유합니다.
   - title: 100% 온디바이스 Apple Silicon AI · 인물 & 선택형 반려동물 Re-ID
     description: CoreML(ANE) 얼굴 Re-ID(그룹 모드·ㄱㄴㄷ 정렬·작업 내역 원클릭 되돌리기), 선택형 고양이·강아지 개체 Re-ID(Apple Vision + DINOv2), Metal(MPS) SigLIP 2 한국어 장면 검색, 4단계 하이브리드 위치 복원을 로컬에서 실행합니다.
-  - title: 실시간 시스템 자가진단 & 모바일 자동·선택 백업
-    description: 프리뷰 폴백·저장소 잠김·워커 이상을 기능과 파일 단위로 알리고 사용자 확인 후 무중단 복구하며, iOS·Android 앱에서 SHA-256 중복 방지 자동 백업과 원하는 사진만 골라 올리는 선택 사진 백업을 지원합니다.
+  - title: 가족·지인별 사용자 분리 백업 & 독립 개인 보관함
+    description: Mac과 외장 DAS를 함께 쓰면서도 소유자와 초대된 가족·지인의 백업 폴더·DB·썸네일·인물(Re-ID)을 4계층으로 완전 격리합니다. 모바일에서 '공유 ↔ 내 사진 / 내 앨범 / 내 인물 (이름)'을 전환해 자동·선택 백업과 개인 앨범 정리를 독립적으로 수행합니다.
 screenshots:
   - src: /images/dasfolio/card_01_dashboard.jpg
     alt: Dasfolio macOS 라이브러리 대시보드 화면
@@ -119,5 +119,6 @@ keywords:
 - **선택형 반려동물(고양이·강아지) 개체 Re-ID**: 기본 OFF의 옵트인 방식으로 `🐱 고양이`·`🐶 강아지`를 개별 선택해 감지하고(원거리 길고양이/배경 자동 제외 필터 포함), Apple Vision(ANE) + DINOv2(Apache 2.0)로 사람·종별 DB 및 임베딩을 완전히 격리해 관리하며 기존 v1.2.0 모바일 앱과도 하위호환됩니다.
 - **앨범 관리 & 전체 DB 백업/복원**: 4종 정렬, 인라인 이름 변경, 수동 대표사진(베스트샷) 지정, 정규식(`.*`) 앨범 검색 피커와 Mac 포맷·신규 설치 후에도 바로 복원 가능한 원클릭 `.db` 백업/복원을 지원합니다.
 - **안전한 외장하드 운용 & 자가진단**: 중단·재개 인덱싱, 무결성 감사(`audit`), 원클릭 `안전 분리`, 멀티 탭 단일 SSE 연결 공유, 실시간 `시스템 자가진단(Self-Diagnostic)` 및 사용자 확인 기반 무중단 복구를 지원합니다.
-- **모바일 컴패니언(iOS App Store · Android ONE store)**: Tailscale E2E 암호화로 본인 Mac DAS에 직결하여 보관함(4종 정렬·2/3/4열 그리드)과 연/월 타임라인 스크러버로 탐색하고, 자동 백업 또는 원하는 사진만 고르는 선택 사진 백업을 중복 없이 수행합니다. ([서버 설정 · 가족 초대 A to Z 가이드](https://github.com/Emcalab/Dasfolio/blob/main/docs/MOBILE_SETUP_GUIDE.md))
+- **가족·지인별 사용자 분리 백업 (독립 개인 보관함)**: Mac 한 대와 외장 DAS를 가족·지인과 공유하면서도 소유자의 사진·인덱싱·Re-ID와 100% 격리된 개인별 백업 폴더·DB·썸네일을 제공합니다. 각 사용자는 모바일 앱에서 **`공유 ↔ 내 사진 / 내 앨범 / 내 인물 (이름)`**을 전환해 본인만의 백업·앨범·인물을 독립적으로 관리할 수 있습니다.
+- **모바일 컴패니언(iOS App Store · Android ONE store)**: Tailscale E2E 암호화로 본인 Mac DAS에 직결하여 보관함(4종 정렬·2/3/4열 그리드)과 연/월 타임라인 스크러버로 탐색하고, SHA-256 중복 방지 자동 백업 및 선택 사진 백업, 무손실 원본 회전, 외부 전송 없는 로컬 오류 리포트를 지원합니다. ([서버 설정 · 가족 초대 A to Z 가이드](https://github.com/Emcalab/Dasfolio/blob/main/docs/MOBILE_SETUP_GUIDE.md))
 - **지원 환경**: macOS 13.0 (Ventura) 이상 · Apple Silicon (`arm64`) 전용 · MIT 오픈소스 라이선스

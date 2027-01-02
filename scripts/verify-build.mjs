@@ -105,6 +105,7 @@ for (let i = 1; i <= 7; i++) {
 
 const globerollPage = fs.readFileSync(path.join(distDir, 'apps/globeroll/index.html'), 'utf8');
 for (let i = 1; i <= 6; i++) {
+  assert.ok(globerollPage.includes(`ios_0${i}_`), `GlobeRoll page missing ios_0${i}`);
   assert.ok(globerollPage.includes(`mobile_0${i}_`), `GlobeRoll page missing mobile_0${i}`);
 }
 

@@ -44,6 +44,12 @@ const requiredFiles = [
   'apps/agentbaro/releases/v1.0.0/index.html',
   'apps/agentbaro/privacy/index.html',
   'apps/agentbaro/support/index.html',
+  'apps/globeroll/index.html',
+  'apps/globeroll/releases/index.html',
+  'apps/globeroll/releases/v0.1.0/index.html',
+  'apps/globeroll/privacy/index.html',
+  'apps/globeroll/support/index.html',
+  'images/globeroll/feature_banner.png',
   'notices/index.html',
 ];
 
@@ -56,12 +62,13 @@ const homeHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
 assert.ok(homeHtml.includes('application/ld+json'), 'Home page missing JSON-LD');
 assert.ok(homeHtml.includes('rel="canonical"'), 'Home page missing canonical URL');
 assert.ok(homeHtml.includes('property="og:image"'), 'Home page missing og:image');
-for (const appName of ['PeakShot', 'Dasfolio', 'Velo', 'AgentBaro']) {
+for (const appName of ['PeakShot', 'GlobeRoll', 'Dasfolio', 'Velo', 'AgentBaro']) {
   assert.ok(homeHtml.includes(appName), `Home page missing featured app: ${appName}`);
 }
 
 const appVersionExpectations = [
   ['apps/peakshot/index.html', 'v0.2.1'],
+  ['apps/globeroll/index.html', 'v0.1.0'],
   ['apps/dasfolio/index.html', 'v1.2.1'],
   ['apps/velo/index.html', 'v1.1.0'],
   ['apps/agentbaro/index.html', 'v1.0.2'],
@@ -96,13 +103,18 @@ for (let i = 1; i <= 7; i++) {
   assert.ok(veloPage.includes(`card_0${i}_`), `Velo page missing card_0${i}`);
 }
 
-for (const app of ['peakshot', 'dasfolio', 'velo', 'agentbaro']) {
+const globerollPage = fs.readFileSync(path.join(distDir, 'apps/globeroll/index.html'), 'utf8');
+for (let i = 1; i <= 6; i++) {
+  assert.ok(globerollPage.includes(`mobile_0${i}_`), `GlobeRoll page missing mobile_0${i}`);
+}
+
+for (const app of ['peakshot', 'globeroll', 'dasfolio', 'velo', 'agentbaro']) {
   const relHtml = fs.readFileSync(path.join(distDir, `apps/${app}/releases/index.html`), 'utf8');
   assert.ok(relHtml.includes('class="prose"'), `${app} releases page missing rendered prose body`);
 }
 
 const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
-for (const label of ['PeakShot v0.2.1', 'Dasfolio v1.2.1', 'Velo v1.1.0', 'AgentBaro v1.0.2']) {
+for (const label of ['PeakShot v0.2.1', 'GlobeRoll v0.1.0', 'Dasfolio v1.2.1', 'Velo v1.1.0', 'AgentBaro v1.0.2']) {
   assert.ok(rssXml.includes(label), `RSS feed missing expected item: ${label}`);
 }
 
@@ -127,4 +139,4 @@ for (const file of walkTextFiles(distDir)) {
   assert.ok(!/\/Users\/[A-Za-z0-9._-]+\//.test(content), `Local path leaked in ${file}`);
 }
 
-console.log(`[verify-build] OK — ${requiredFiles.length} core routes/SEO files verified across 4 apps, zero PII leaks.`);
+console.log(`[verify-build] OK — ${requiredFiles.length} core routes/SEO files verified across 5 apps, zero PII leaks.`);

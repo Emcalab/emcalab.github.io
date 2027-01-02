@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="GlobeRoll 고객 지원 · FAQ · EXIF 가이드 — EmcaLab"
+  description="GlobeRoll 자주 묻는 질문(FAQ), 구글 지도 타임라인·PC EXIF 스캐너 활용법, 광고 신고 및 개발자 문의 안내입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/globeroll/">GlobeRoll</a>
+        <span>/</span>
+        <span>고객 지원</span>
+      </nav>
+
+      <article class="prose">
+        <h1>GlobeRoll 고객 지원 · FAQ</h1>
+        <p>GlobeRoll은 흩어져 있는 여행 사진(EXIF)과 구글 지도 이동 기록을 기기 안에서 통합해 귀여운 3D 페이퍼토이 비행 리캡 영화(MP4)로 만들어 주는 로컬-퍼스트 여행 앱입니다.</p>
+
+        <h2>자주 묻는 질문 (FAQ)</h2>
+        <ul>
+          <li><strong>Q. 내 사진이 외부 서버로 업로드되나요?</strong><br />아니요. GlobeRoll은 회원가입조차 없으며, 사진첩 EXIF 스캔·지명 인식·3D MP4 렌더링까지 모든 작업이 100% 스마트폰 내부에서만 실행됩니다.</li>
+          <li><strong>Q. 구글 지도 타임라인 기록은 어떻게 합치나요?</strong><br />구글 지도 앱에서 <em>프로필 &gt; 내 타임라인 &gt; 위치 및 개인정보 보호 설정 &gt; 타임라인 데이터 내보내기</em>로 저장한 JSON 파일(<code>location-history.json</code> 또는 <code>Timeline.json</code>)을 GlobeRoll의 <strong>구글 지도 기록</strong> 버튼으로 선택하면 기존 사진첩 기록과 자동으로 합쳐집니다.</li>
+          <li><strong>Q. PC나 외장하드(NAS)에 수 테라바이트로 보관된 옛날 사진도 쓸 수 있나요?</strong><br />네. 1회성 무설치 <strong>GlobeRoll PC EXIF 스캐너</strong>로 여러 최상위 폴더나 Google Takeout ZIP 파일에서 원본 복사 없이 위치·날짜만 추출한 초경량 JSON(약 50KB)을 만들어 스마트폰으로 보내면 바로 불러올 수 있습니다.</li>
+          <li><strong>Q. 캐릭터나 탈것, 테마는 유료인가요?</strong><br />아니요! 모든 캐릭터(8종)·탈것(8종)·테마(4종)·동작(16종)·BGM(4종)·전체 도시가 무료로 열려 있습니다. 1시간에 1회 기본 720p 영상은 광고 없이 즉시 생성되며, 짧은 보상형 광고 1편을 시청하면 워터마크 없는 1080p 60fps 고화질로 저장하거나 쿨타임 없이 바로 다시 만들 수 있습니다.</li>
+          <li><strong>Q. 인스타에 올릴 때 집 위치가 노출되지 않을까요?</strong><br /><strong>여권 탭 &gt; 공유 전 개인정보 보호</strong>에서 거주지(집) 숨기기, 도시명 숨기고 국가명만 표시, 정확한 날짜 숨기기 옵션을 원탭으로 켤 수 있습니다.</li>
+        </ul>
+
+        <h2 id="ad-report">광고 관리 및 부적절한 광고 신고</h2>
+        <ul>
+          <li><strong>맞춤형 광고 해제</strong>: iOS <strong>설정 &gt; 개인정보 보호 및 보안 &gt; 추적</strong> 또는 <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google 내 광고 센터</a>에서 언제든 비맞춤형 광고로 전환할 수 있습니다.</li>
+          <li><strong>불쾌한 광고 제보</strong>: 광고 화면 스크린샷과 발생 시각을 아래 지원 채널로 보내주시면 즉시 광고 검토 센터에서 차단 조치합니다.</li>
+        </ul>
+
+        <h2>오픈소스 및 지도 데이터 출처</h2>
+        <ul>
+          <li>세계 벡터 지도 경계 데이터: Natural Earth 50m (Public Domain)</li>
+          <li>전 세계 오프라인 도시 지명 데이터: GeoNames (CC BY 4.0)</li>
+        </ul>
+
+        <h2 id="contact">개발자 문의처 (Contact &amp; Support)</h2>
+        <p>오류 제보, 기능 제안, 광고 신고 및 개인정보 문의는 아래 공식 지원 채널로 접수해 주세요.</p>
+        <ul>
+          <li><strong>지원 채널</strong>: <a href="https://github.com/Emcalab" target="_blank" rel="noopener">EmcaLab GitHub Support</a> / App Store · Google Play 앱 지원</li>
+          <li><strong>개인정보처리방침</strong>: <a href="/apps/globeroll/privacy/">GlobeRoll 개인정보처리방침</a></li>
+          <li><strong>릴리즈 노트</strong>: <a href="/apps/globeroll/releases/">GlobeRoll 버전별 업데이트 내역</a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

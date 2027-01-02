@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="GlobeRoll 개인정보처리방침 (Privacy Policy) — EmcaLab"
+  description="GlobeRoll 앱의 100% 온디바이스 사진·EXIF 처리 원칙, 공유 전 프라이버시 보호, 보상형 광고 데이터 처리 및 삭제 안내입니다."
+  currentNav="apps"
+>
+  <section class="section" style="padding-top: 32px;">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="경로">
+        <a href="/">EmcaLab</a>
+        <span>/</span>
+        <a href="/apps/globeroll/">GlobeRoll</a>
+        <span>/</span>
+        <span>개인정보처리방침</span>
+      </nav>
+
+      <article class="prose">
+        <h1>GlobeRoll 개인정보처리방침</h1>
+        <p class="muted" style="font-size: 0.88rem;">시행일: 2027년 1월 2일 · 운영자: GlobeRoll (EmcaLab)</p>
+
+        <h2>1. 100% 온디바이스 사진·위치 처리 원칙</h2>
+        <p>GlobeRoll은 회원가입이나 로그인을 요구하지 않으며, 사용자의 여행 사진·EXIF 메타데이터·구글 지도 타임라인 JSON·생성된 MP4 영상을 개발자 서버나 외부 클라우드로 <strong>전송하거나 저장하지 않습니다.</strong></p>
+        <ul>
+          <li><strong>사진 및 EXIF 위치·촬영시각</strong>: iOS PhotoKit 또는 Android System Photo Picker/SAF를 통해 사용자가 허용한 범위 내에서 단말기 내부에서만 위치·날짜 정보를 읽습니다.</li>
+          <li><strong>영상 렌더링 및 캐시</strong>: 3D 지구본 애니메이션 MP4 렌더링과 썸네일 캐시는 전 과정이 오프라인·단말기 내부에서 수행되며, 앱 내 설정 또는 앱 삭제 시 즉시 완전히 제거됩니다.</li>
+          <li><strong>공유 전 프라이버시 보호</strong>: 생성되는 MP4 영상과 여행 여권 카드에는 사진의 원본 GPS/EXIF 메타데이터가 포함되지 않으며, 거주지 숨기기·도시명 비식별화(국가명만 표시)·정확한 날짜 숨기기 기능을 기본 제공합니다.</li>
+        </ul>
+
+        <h2>2. 보상형 광고 (Google AdMob) 데이터 처리</h2>
+        <p>GlobeRoll은 모든 캐릭터·탈것·테마·기능을 무료로 제공하기 위해 선택적 보상형 광고(Google AdMob)를 연동할 수 있습니다. 광고 제공 과정에서 Google LLC가 다음 항목을 수집·처리할 수 있습니다.</p>
+        <ul>
+          <li>기기 식별자(광고 ID / IDFA — iOS 앱 추적 투명성(ATT) 허용 시에 한해 맞춤형 광고에 사용)</li>
+          <li>대략적 위치(IP 기반), 광고 상호작용 및 진단/성능 데이터(사용자의 여행 사진·GPS와는 완전히 분리됨)</li>
+          <li>자세한 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a> 및 <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google 광고 정책</a>을 따릅니다.</li>
+        </ul>
+
+        <h2>3. 데이터 보관 기간, 삭제 및 동의 철회</h2>
+        <ul>
+          <li><strong>개발자 서버 보관</strong>: 사용자 데이터를 수집하지 않으므로 서버 보관 데이터가 존재하지 않습니다.</li>
+          <li><strong>기기 내 데이터 즉시 초기화</strong>: 앱 내 <strong>설정 &gt; 로컬 데이터 초기화</strong> 버튼으로 여행 기록과 캐시를 즉시 삭제할 수 있으며, 앱 삭제 시 모든 로컬 데이터가 영구 제거됩니다.</li>
+          <li><strong>광고 추적 철회</strong>: iOS <strong>설정 &gt; 개인정보 보호 및 보안 &gt; 추적</strong>에서 언제든 추적을 끌 수 있으며, 거부 시에도 비맞춤형 광고로 정상 이용 가능합니다.</li>
+        </ul>
+
+        <h2>4. 아동의 개인정보 보호 및 문의처</h2>
+        <p>GlobeRoll은 만 14세 미만(해외 만 13세 미만) 아동의 개인정보를 의도적으로 수집하지 않습니다. 관련 문의는 <a href="/apps/globeroll/support/#contact">GlobeRoll 고객지원 페이지</a>를 이용해 주세요.</p>
+
+        <hr />
+
+        <h1>Privacy Policy (English)</h1>
+        <p class="muted" style="font-size: 0.88rem;">Effective Date: January 2, 2027 · Developer: GlobeRoll (EmcaLab)</p>
+        <ul>
+          <li><strong>100% On-Device Photos &amp; Location</strong>: GlobeRoll requires no account and never uploads your photos, EXIF metadata, Google Timeline JSON files, or rendered MP4 videos to developer servers.</li>
+          <li><strong>Zero-Broad-Permission Design</strong>: On Android, GlobeRoll uses the OS System Photo Picker and Storage Access Framework without requesting broad media library permissions. Exported videos contain zero embedded GPS/EXIF metadata.</li>
+          <li><strong>Optional Rewarded Ads (Google AdMob)</strong>: To keep all creative assets free, optional rewarded ads may use Google Mobile Ads SDK, which may process Device ID (IDFA only when ATT is granted), Coarse Location, and Ad Interaction/Diagnostic data, strictly separate from your photos.</li>
+          <li><strong>Deletion &amp; Opt-Out</strong>: Use <em>Settings &gt; Reset Local Data</em> or uninstall the app to permanently delete all local caches. Manage ad preferences anytime in iOS ATT settings or <a href="https://myadcenter.google.com/" target="_blank" rel="noopener">Google My Ad Center</a>.</li>
+          <li><strong>Support &amp; Contact</strong>: Visit the <a href="/apps/globeroll/support/#contact">GlobeRoll Support Page</a>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

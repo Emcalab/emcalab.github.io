@@ -20,6 +20,8 @@ const requiredFiles = [
   'apps/peakshot/support/index.html',
   'apps/dasfolio/index.html',
   'apps/dasfolio/releases/index.html',
+  'apps/dasfolio/releases/v1.2.1/index.html',
+  'apps/dasfolio/releases/v1.2.0/index.html',
   'apps/dasfolio/releases/v0.2.1/index.html',
   'apps/dasfolio/releases/v0.2.0/index.html',
   'apps/dasfolio/releases/v0.1.1/index.html',
@@ -60,7 +62,7 @@ for (const appName of ['PeakShot', 'Dasfolio', 'Velo', 'AgentBaro']) {
 
 const appVersionExpectations = [
   ['apps/peakshot/index.html', 'v0.2.1'],
-  ['apps/dasfolio/index.html', 'v0.2.1'],
+  ['apps/dasfolio/index.html', 'v1.2.1'],
   ['apps/velo/index.html', 'v1.1.0'],
   ['apps/agentbaro/index.html', 'v1.0.2'],
 ];
@@ -71,13 +73,14 @@ for (const [page, version] of appVersionExpectations) {
   assert.ok(html.includes(version), `${page} missing latest version ${version}`);
 }
 
-for (const [page, dmg] of [
+for (const [page, expectedLink] of [
   ['apps/velo/index.html', 'Velo-1.1.0-universal.dmg'],
   ['apps/agentbaro/index.html', 'AgentBaro-0.1.0-macOS-adhoc.dmg'],
-  ['apps/dasfolio/index.html', 'Dasfolio-0.2.1-macos-arm64.dmg'],
+  ['apps/dasfolio/index.html', 'Dasfolio-1.2.1-macos-arm64.dmg'],
+  ['apps/peakshot/index.html', 'https://m.onestore.co.kr/v2/ko-kr/app/0001016442'],
 ]) {
   const html = fs.readFileSync(path.join(distDir, page), 'utf8');
-  assert.ok(html.includes(dmg), `${page} missing direct download link: ${dmg}`);
+  assert.ok(html.includes(expectedLink), `${page} missing expected link: ${expectedLink}`);
 }
 
 const dasfolioPage = fs.readFileSync(path.join(distDir, 'apps/dasfolio/index.html'), 'utf8');
@@ -99,7 +102,7 @@ for (const app of ['peakshot', 'dasfolio', 'velo', 'agentbaro']) {
 }
 
 const rssXml = fs.readFileSync(path.join(distDir, 'rss.xml'), 'utf8');
-for (const label of ['PeakShot v0.2.1', 'Dasfolio v0.2.1', 'Velo v1.1.0', 'AgentBaro v1.0.2']) {
+for (const label of ['PeakShot v0.2.1', 'Dasfolio v1.2.1', 'Velo v1.1.0', 'AgentBaro v1.0.2']) {
   assert.ok(rssXml.includes(label), `RSS feed missing expected item: ${label}`);
 }
 

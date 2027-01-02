@@ -89,7 +89,7 @@ for (const [page, version] of appVersionExpectations) {
 
 for (const [page, expectedLink] of [
   ['apps/velo/index.html', 'Velo-1.1.0-universal.dmg'],
-  ['apps/agentbaro/index.html', 'AgentBaro-0.1.0-macOS-adhoc.dmg'],
+  ['apps/agentbaro/index.html', 'AgentBaro-0.1.0-macOS.dmg'],
   ['apps/baywatch/index.html', 'BayWatch-0.1.0-macOS.dmg'],
   ['apps/dasfolio/index.html', 'Dasfolio-1.2.1-macos-arm64.dmg'],
   ['apps/peakshot/index.html', 'https://m.onestore.co.kr/v2/ko-kr/app/0001016442'],

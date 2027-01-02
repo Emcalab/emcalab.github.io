@@ -7,8 +7,8 @@ category: mobile
 platforms:
   - iOS
   - Android
-status: beta
-statusLabel: iOS · Android 출시 준비 중
+status: review
+statusLabel: iOS · 원스토어 심사 진행 중
 accent: '#E15A49'
 icon: /images/globeroll/icon.png
 heroImage: /images/globeroll/mobile_01_3d_flight.png
@@ -29,6 +29,12 @@ highlights:
     description: iOS AVAssetWriter와 Android MediaCodec·GLES 3.0 기반 온디바이스 렌더러로 프레임 드랍 없는 세로 9:16 · 정사각 1:1 · 가로 16:9 영상을 오프라인 생성하고 4종 BGM과 커스텀 엔딩 문구를 지원합니다.
   - title: 여행 스토리보드 편집 & 공유 전 프라이버시 보호
     description: 영상에 넣을 도시 선택, 순서 변경, 도시당 최대 3장 멀티 포토(Fan-Deck) 편집은 물론, 거주지 숨기기·도시명 비식별화·날짜 숨기기 옵션으로 SNS에 안심하고 공유할 수 있습니다.
+promoVideo:
+  src: /videos/globeroll/showcase.mp4?v=1.0.0
+  poster: /images/globeroll/video_poster.jpg?v=1.0.0
+  title: 샘플 영상 미리보기
+  description: 한국(서울·부산·제주)에서 일본(도쿄·교토·오사카)을 거쳐 프랑스 파리까지, 기차·캠핑카·여객기가 육지와 바다를 자동 전환하며 3D 지구본 위를 여행하고 각 도시의 대표 사진 폴라로이드가 펼쳐지는 실제 출력 영상입니다.
+  caption: GlobeRoll 실제 온디바이스 렌더링 샘플 (9:16 세로 릴스·쇼츠 비율, 28초)
 screenshots:
   - src: /images/globeroll/feature_banner.png?v=0.1.0-r3
     alt: GlobeRoll 3D 페이퍼토이 여행 리캡 영화 대표 그래픽 배너

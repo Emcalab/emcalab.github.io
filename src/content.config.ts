@@ -48,6 +48,15 @@ const apps = defineCollection({
         orientation: z.enum(['portrait', 'landscape']).default('portrait'),
       })
     ),
+    promoVideo: z
+      .object({
+        src: z.string(),
+        poster: z.string().optional(),
+        title: z.string().default('샘플 영상 미리보기'),
+        description: z.string().optional(),
+        caption: z.string(),
+      })
+      .optional(),
     keywords: z.array(z.string()).default([]),
   }),
 });

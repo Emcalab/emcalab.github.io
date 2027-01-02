@@ -30,57 +30,33 @@ highlights:
   - title: 여행 스토리보드 편집 & 공유 전 프라이버시 보호
     description: 영상에 넣을 도시 선택, 순서 변경, 도시당 최대 3장 멀티 포토(Fan-Deck) 편집은 물론, 거주지 숨기기·도시명 비식별화·날짜 숨기기 옵션으로 SNS에 안심하고 공유할 수 있습니다.
 screenshots:
-  - src: /images/globeroll/feature_banner.png?v=0.1.0-r2
+  - src: /images/globeroll/feature_banner.png?v=0.1.0-r3
     alt: GlobeRoll 3D 페이퍼토이 여행 리캡 영화 대표 그래픽 배너
     caption: GlobeRoll — 사진 속 여행을 귀여운 3D 비행 영화로 (iOS · Android)
     orientation: landscape
-  - src: /images/globeroll/ios_01_3d_flight.png?v=0.1.0-r2
-    alt: GlobeRoll iOS 3D 페이퍼토이 지구본 위 열기구 비행 애니메이션 화면
-    caption: iOS · 3D 페이퍼토이 비행 항로 · 실시간 이동거리
+  - src: /images/globeroll/mobile_01_3d_flight.png?v=0.1.0-r3
+    alt: GlobeRoll 3D 페이퍼토이 지구본 위 열기구 비행 애니메이션 화면
+    caption: 3D 페이퍼토이 비행 항로 · 실시간 이동거리
     orientation: portrait
-  - src: /images/globeroll/ios_02_home_scan.png?v=0.1.0-r2
-    alt: GlobeRoll iOS 홈 사진첩 EXIF, 외장하드, 구글 지도 타임라인 통합 화면
-    caption: iOS · 100% 기기 내 EXIF 분석 · 멀티 소스 통합
+  - src: /images/globeroll/mobile_02_home_scan.png?v=0.1.0-r3
+    alt: GlobeRoll 홈 사진첩 EXIF, 외장하드, 구글 지도 타임라인 통합 화면
+    caption: 100% 기기 내 EXIF 분석 · 멀티 소스 통합
     orientation: portrait
-  - src: /images/globeroll/ios_03_storyboard.png?v=0.1.0-r2
-    alt: GlobeRoll iOS 여행 스토리보드 도시 및 사진 편집 화면
-    caption: iOS · 여행 스토리보드 · 도시·순서·사진 자유 편집
+  - src: /images/globeroll/mobile_03_storyboard.png?v=0.1.0-r3
+    alt: GlobeRoll 여행 스토리보드 도시 및 사진 편집 화면
+    caption: 여행 스토리보드 · 도시·순서·사진 자유 편집
     orientation: portrait
-  - src: /images/globeroll/ios_04_studio.png?v=0.1.0-r2
-    alt: GlobeRoll iOS 영상 스튜디오 캐릭터, 탈것, 테마, BGM 커스터마이징 화면
-    caption: iOS · 캐릭터 8종 · 탈것 8종 · 테마 4종 · BGM 4종 무료 개방
+  - src: /images/globeroll/mobile_04_studio.png?v=0.1.0-r3
+    alt: GlobeRoll 영상 스튜디오 캐릭터, 탈것, 테마, BGM 커스터마이징 화면
+    caption: 캐릭터 8종 · 탈것 8종 · 테마 4종 · BGM 4종 무료 개방
     orientation: portrait
-  - src: /images/globeroll/ios_05_finale.png?v=0.1.0-r2
-    alt: GlobeRoll iOS 1080p 60fps 커스텀 엔딩 문구 및 도착지 댄스 피날레 화면
-    caption: iOS · 1080p 60fps · 커스텀 엔딩 & 댄스 피날레
+  - src: /images/globeroll/mobile_05_finale.png?v=0.1.0-r3
+    alt: GlobeRoll 1080p 60fps 커스텀 엔딩 문구 및 도착지 댄스 피날레 화면
+    caption: 1080p 60fps · 커스텀 엔딩 & 댄스 피날레
     orientation: portrait
-  - src: /images/globeroll/ios_06_passport.png?v=0.1.0-r2
-    alt: GlobeRoll iOS 나의 여행 여권 통계 및 공유 전 프라이버시 보호 화면
-    caption: iOS · 나의 여행 여권 · 공유 전 개인정보 보호
-    orientation: portrait
-  - src: /images/globeroll/mobile_01_3d_flight.png?v=0.1.0-r2
-    alt: GlobeRoll Android 3D 페이퍼토이 지구본 위 열기구 비행 애니메이션 화면
-    caption: Android · 3D 페이퍼토이 비행 항로 · 실시간 이동거리
-    orientation: portrait
-  - src: /images/globeroll/mobile_02_home_scan.png?v=0.1.0-r2
-    alt: GlobeRoll Android 홈 사진첩 EXIF, 외장하드, 구글 지도 타임라인 통합 화면
-    caption: Android · 100% 기기 내 EXIF 분석 · 멀티 소스 통합
-    orientation: portrait
-  - src: /images/globeroll/mobile_03_storyboard.png?v=0.1.0-r2
-    alt: GlobeRoll Android 여행 스토리보드 도시 및 사진 편집 화면
-    caption: Android · 여행 스토리보드 · 도시·순서·사진 자유 편집
-    orientation: portrait
-  - src: /images/globeroll/mobile_04_studio.png?v=0.1.0-r2
-    alt: GlobeRoll Android 영상 스튜디오 캐릭터, 탈것, 테마, BGM 커스터마이징 화면
-    caption: Android · 캐릭터 8종 · 탈것 8종 · 테마 4종 · BGM 4종 무료 개방
-    orientation: portrait
-  - src: /images/globeroll/mobile_05_finale.png?v=0.1.0-r2
-    alt: GlobeRoll Android 1080p 60fps 커스텀 엔딩 문구 및 도착지 댄스 피날레 화면
-    caption: Android · 1080p 60fps · 커스텀 엔딩 & 댄스 피날레
-    orientation: portrait
-  - src: /images/globeroll/mobile_06_passport.png?v=0.1.0-r2
-    alt: GlobeRoll Android 나의 여행 여권 통계 및 공유 전 프라이버시 보호 화면
-    caption: Android · 나의 여행 여권 · 공유 전 개인정보 보호
+  - src: /images/globeroll/mobile_06_passport.png?v=0.1.0-r3
+    alt: GlobeRoll 나의 여행 여권 통계 및 공유 전 프라이버시 보호 화면
+    caption: 나의 여행 여권 · 공유 전 개인정보 보호
     orientation: portrait
 keywords:
   - GlobeRoll
